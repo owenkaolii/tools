@@ -86,10 +86,6 @@ main { max-width: 700px; margin: 0 auto; padding: 16px 16px 90px; }
 .price-was { font-size: 10.5px; color: var(--dim); text-decoration: line-through; font-family: 'Space Grotesk', sans-serif; font-weight: 400; }
 .pack-price.net, .tinter-price.net { color: #166534; }
 .net-flag { display: inline-block; font-size: 8.5px; font-weight: 700; color: #92400E; letter-spacing: 0.3px; margin-left: 4px; vertical-align: middle; }
-.date-switch { display:flex; gap:6px; margin-top:10px; }
-.date-opt { padding:5px 11px; border-radius:20px; font-size:11px; font-weight:600; cursor:pointer;
-  border:0.5px solid rgba(255,255,255,0.3); color:rgba(255,255,255,0.6); background:none; font-family:'DM Sans',sans-serif; }
-.date-opt.active { background:#fff; color:var(--text); border-color:#fff; }
 </style>
 </head>
 <body>
@@ -97,11 +93,7 @@ main { max-width: 700px; margin: 0 auto; padding: 16px 16px 90px; }
 <header>
   <a class="home-btn" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>Tools</a>
   <div class="header-title">Pricelist</div>
-  <div class="header-sub" id="hdr-sub">Jotun Decorative · Effective 24 Oct 2026</div>
-  <div class="date-switch">
-    <button class="date-opt" id="d-now" onclick="setDate(0)">Harga 24 Okt 2026</button>
-    <button class="date-opt" id="d-dec" onclick="setDate(1)">Harga 1 Des 2026</button>
-  </div>
+  <div class="header-sub">Jotun Decorative · Effective 1 Dec 2026</div>
 </header>
 
 <div class="search-bar">
@@ -137,7 +129,7 @@ main { max-width: 700px; margin: 0 auto; padding: 16px 16px 90px; }
 <main>
   <div id="product-list"></div>
   <div class="empty-search" id="empty-search">No products found.</div>
-  <div class="ref-note"><span id="ref-no">Ref: 2809/JILD/1026/JVSMKS</span> · All prices include VAT 11% · List prices exclude regular discount<br>Tinter prices and Old Stock prices from the 15 May 2026 list (Ref: 1070/JILD/0426/JVSMKS)</div>
+  <div class="ref-note">Ref: 3195/JILD/1126/JVSMKS · All prices include VAT 11% · List prices exclude regular discount<br>Tinter prices and Old Stock prices from the 15 May 2026 list (Ref: 1070/JILD/0426/JVSMKS)</div>
 </main>
 
 <script>
@@ -180,221 +172,1039 @@ function clearDisc() {
 }
 
 const DATA = {
-  exterior: {
-    label: 'Exterior Paint',
-    products: [
-      { name: 'Jotashield Infinity', type: 'Water Base / Pure Acrylic', variants: [
-        { name: 'White',             prices: { '2.5L': 524100,  '20L': 3699600 } },
-        { name: 'Base A',            prices: { '2.5L': 513900,  '20L': 3641300 } },
-        { name: 'Base B',            prices: { '2.5L': 480600,  '20L': 3334500 } },
-        { name: 'Base C',            prices: { '2.5L': 460700,  '20L': 3124000 } },
-      ]},
-      { name: 'Jotashield Ultra Clean', type: 'Water Base / Pure Acrylic', variants: [
-        { name: 'White',  prices: { '2.5L': 447900, '20L': 3300800 } },
-        { name: 'Base A', prices: { '2.5L': 440500, '20L': 3123400 } },
-        { name: 'Base B', prices: { '2.5L': 411900, '20L': 2859500 } },
-        { name: 'Base C', prices: { '2.5L': 395100, '20L': 2679000 } },
-      ]},
-      { name: 'Jotashield Flex', type: 'Water Base / Pure Acrylic / Elastomeric', variants: [
-        { name: 'White',  prices: { '2.5L': 445900, '20L': 3266200 } },
-        { name: 'Base A', prices: { '2.5L': 451000, '20L': 3223700 } },
-        { name: 'Base B', prices: { '2.5L': 406000, '20L': 2742200 } },
-        { name: 'Base C', prices: { '2.5L': 388500, '20L': 2568000 } },
-      ]},
-      { name: 'Jotashield Antifade', type: 'Water Base / Pure Acrylic', variants: [
-        { name: 'White',             prices: { '2.5L': 432500, '20L': 3188300 } },
-        { name: 'Base A',            prices: { '2.5L': 396550, '20L': 2935100 } },
-        { name: 'Base B',            prices: { '2.5L': 367600, '20L': 2560600 } },
-        { name: 'Base C',            prices: { '2.5L': 348800, '20L': 2389000 } },
-        { name: 'Base Bright Yellow',prices: { '2.5L': 661700, '20L': 4933700 } },
-        { name: 'Base Golden Yellow',prices: { '2.5L': 542100, '20L': 4040700 } },
-        { name: 'Jotashield Gold',   prices: { '1L': 403000 } },
-      ]},
-      { name: 'Tough Shield Max', type: 'Water Base / Modified Acrylic', variants: [
-        { name: 'White',  prices: { '3.5L': 376000, '18L': 1877600 } },
-        { name: 'Base A', prices: { '3.5L': 350400, '18L': 1766100 } },
-        { name: 'Base B', prices: { '3.5L': 327100, '18L': 1582800 } },
-        { name: 'Base C', prices: { '3.5L': 292300, '18L': 1439000 } },
-      ]},
-      { name: 'Tough Shield', type: 'Water Base / Modified Acrylic', variants: [
-        { name: 'White',   prices: { '3.5L': 264300, '18L': 1206600 } },
-        { name: 'Base AA', prices: { '3.5L': 245000, '18L': 1141100 } },
-        { name: 'Base A',  prices: { '3.5L': 230400, '18L': 1072050 } },
-        { name: 'Base C',  prices: { '3.5L': 190700, '18L': 884200  } },
-      ]},
-      { name: 'Waterguard', type: 'New Tintable Waterproofing Paint', variants: [
-        { name: 'White',   prices: { '1L': 101850, '3.5L': 356000, '15L': 1499000 } },
-        { name: 'Black',   prices: { '1L': 101850, '3.5L': 356000, '15L': 1499000 } },
-        { name: 'Base AA', prices: { '1L': 77600,  '3.5L': 270400, '15L': 1144200 } },
-        { name: 'Base A',  prices: { '1L': 75200,  '3.5L': 259800, '15L': 1095500 } },
-        { name: 'Base C',  prices: { '1L': 69100,  '3.5L': 238600, '15L': 1005600 } },
-      ]},
-      { name: 'Pioneer 200 Matt', type: 'Solvent Base / Syntetic Acrylic', variants: [
-        { name: 'White & Standard Color', prices: { '5L': 945200, '20L': 3543900 } },
-      ]},
-      { name: 'Jotaroof HR', type: 'Water Base', variants: [
-        { name: 'Base C', prices: { '2.5L': 262100, '20L': 1990900 } },
-      ]},
+ "exterior": {
+  "label": "Exterior Paint",
+  "products": [
+   {
+    "name": "Jotashield Infinity",
+    "type": "Water Base / Pure Acrylic",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "2.5L": 550300,
+       "20L": 3884600
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "2.5L": 539600,
+       "20L": 3823400
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "2.5L": 504600,
+       "20L": 3501200
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 483700,
+       "20L": 3280200
+      }
+     }
     ]
-  },
-  interior: {
-    label: 'Interior Paint',
-    products: [
-      { name: 'Majestic Pure Color', type: 'Water Base / Pure Acrylic', variants: [
-        { name: 'White',  prices: { '2.5L': 416200, '20L': 2982800 } },
-        { name: 'Base A', prices: { '2.5L': 390600, '20L': 2899800 } },
-        { name: 'Base B', prices: { '2.5L': 358300, '20L': 2538500 } },
-        { name: 'Base C', prices: { '2.5L': 339100, '20L': 2358500 } },
-      ]},
-      { name: 'Majestic Sense', type: 'Water Base / Pure Acrylic / Elastomeric', variants: [
-        { name: 'White',  prices: { '2.5L': 381350, '20L': 2738000 } },
-        { name: 'Base A', prices: { '2.5L': 361500, '20L': 2697800 } },
-        { name: 'Base B', prices: { '2.5L': 328750, '20L': 2373700 } },
-        { name: 'Base C', prices: { '2.5L': 311150, '20L': 2235800 } },
-      ]},
-      { name: 'Majestic True Beauty Sheen', type: 'Water Base / Pure Acrylic · NEW PRODUCT', variants: [
-        { name: 'White',  prices: { '2.5L': 372100, '20L': 2530700 } },
-        { name: 'Base A', prices: { '2.5L': 348800, '20L': 2359300 } },
-        { name: 'Base B', prices: { '2.5L': 302300, '20L': 2216600 } },
-        { name: 'Base C', prices: { '2.5L': 277600, '20L': 2073000 } },
-      ]},
-      { name: 'Majestic True Beauty Matt', type: 'Water Base / Pure Acrylic · NEW PRODUCT', variants: [
-        { name: 'White',  prices: { '2.5L': 372100, '20L': 2530700 } },
-        { name: 'Base A', prices: { '2.5L': 348800, '20L': 2359300 } },
-        { name: 'Base B', prices: { '2.5L': 302300, '20L': 2216600 } },
-        { name: 'Base C', prices: { '2.5L': 277600, '20L': 2073000 } },
-      ]},
-      { name: 'Essence Coverplus Sheen', type: 'Water Base / Modified Acrylic', variants: [
-        { name: 'White',  prices: { '3.5L': 325100, '18L': 1427600 } },
-        { name: 'Base A', prices: { '3.5L': 320100, '18L': 1260200 } },
-        { name: 'Base B', prices: { '3.5L': 302100, '18L': 1167300 } },
-        { name: 'Base C', prices: { '3.5L': 262800, '18L': 1033400 } },
-      ]},
-      { name: 'Essence Easy Wipe', type: 'Water Base / Modified Acrylic', variants: [
-        { name: 'White',   prices: { '3.5L': 246400, '18L': 1142300 } },
-        { name: 'Base AA', prices: { '3.5L': 222000, '18L': 1029400 } },
-        { name: 'Base A',  prices: { '3.5L': 216200, '18L': 1001600 } },
-        { name: 'Base C',  prices: { '3.5L': 181200, '18L': 837400  } },
-      ]},
-      { name: 'Essence Easy Ceiling', type: 'Water Base / Ceiling Paint', variants: [
-        { name: 'White',           prices: { '3.5L': 231100, '18L': 1038100 } },
-        { name: 'Celestial White', prices: { '3.5L': 231100, '18L': 1038100 } },
-        { name: 'Base A',          prices: { '3.5L': 186400, '18L': 835200  } },
-      ]},
-      { name: 'Jotaplast', type: 'Modified Acrylic Emulsion', variants: [
-        { name: 'White',  prices: { '3.5L': 189900, '18L': 859700 } },
-        { name: 'Base A', prices: { '3.5L': 186400, '18L': 835200 } },
-      ]},
+   },
+   {
+    "name": "Jotashield Ultra Clean",
+    "type": "Water Base / Pure Acrylic",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "2.5L": 470300,
+       "20L": 3465800
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "2.5L": 462500,
+       "20L": 3279600
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "2.5L": 432500,
+       "20L": 3002500
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 414900,
+       "20L": 2812950
+      }
+     }
     ]
-  },
-  oldstock: {
-    label: 'Old Stock · Discontinued',
-    products: [
-      { name: 'Majestic True Beauty Sheen · OLD', type: 'Discontinued · 15 May 2026 price · max 15% discount', variants: [
-        { name: 'White',       prices: { '2.5L': 361300, '20L': 2457000 } },
-        { name: 'Base A',      prices: { '2.5L': 338700, '20L': 2290800 } },
-        { name: 'Base B',      prices: { '2.5L': 293550, '20L': 2152100 } },
-        { name: 'Base C',      prices: { '2.5L': 264400, '20L': 2012700 } },
-        { name: 'Base Yellow', prices: { '2.5L': 533950, '20L': 3983500 } },
-      ]},
-      { name: 'Majestic True Beauty Matt · OLD', type: 'Discontinued · 15 May 2026 price · max 15% discount', variants: [
-        { name: 'White',       prices: { '2.5L': 307300, '20L': 2251700 } },
-        { name: 'Base A',      prices: { '2.5L': 298300, '20L': 2152700 } },
-        { name: 'Base B',      prices: { '2.5L': 257400, '20L': 1977000 } },
-        { name: 'Base C',      prices: { '2.5L': 223000, '20L': 1714400 } },
-        { name: 'Base Yellow', prices: { '2.5L': 464500, '20L': 3529600 } },
-      ]},
+   },
+   {
+    "name": "Jotashield Flex",
+    "type": "Water Base / Pure Acrylic / Elastomeric",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "2.5L": 468200,
+       "20L": 3429500
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "2.5L": 473550,
+       "20L": 3384900
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "2.5L": 426300,
+       "20L": 2879300
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 408000,
+       "20L": 2696400
+      }
+     }
     ]
-  },
-  wm: {
-    label: 'Wood & Metal Paint',
-    products: [
-      { name: 'Gardex Premium Gloss/Semi Gloss', type: 'Solvent Base / Alkyd Enamel', variants: [
-        { name: 'White',       prices: { '0.9L': 133800, '5L': 672300 } },
-        { name: 'Base A',      prices: { '0.9L': 132100, '5L': 660400 } },
-        { name: 'Base B',      prices: { '0.9L': 123100, '5L': 615100 } },
-        { name: 'Base C',      prices: { '0.9L': 109800, '5L': 548900 } },
-        { name: 'Base Yellow', prices: { '0.9L': 151800, '5L': 759100 } },
-      ]},
-      { name: 'Essence Hi-Gloss', type: 'Solvent Base / Medium Alkyd Enamel', variants: [
-        { name: 'White',  prices: { '0.9L': 114200, '5L': 571000 } },
-        { name: 'Black',  prices: { '0.9L': 114200, '5L': 571000 } },
-        { name: 'Base A', prices: { '0.9L': 113400, '5L': 567400 } },
-        { name: 'Base B', prices: { '0.9L': 98900,  '5L': 494450 } },
-        { name: 'Base C', prices: { '0.9L': 92700,  '5L': 463800 } },
-      ]},
-      { name: 'Majestic Supreme W&M Gloss', type: 'Water Base / Premium Wood & Metal', variants: [
-        { name: 'White',  prices: { '0.9L': 167900, '5L': 837600 } },
-        { name: 'Base A', prices: { '0.9L': 159800, '5L': 796700 } },
-        { name: 'Base B', prices: { '0.9L': 140000, '5L': 696900 } },
-        { name: 'Base C', prices: { '0.9L': 131800, '5L': 658500 } },
-      ]},
-      { name: 'Majestic Supreme W&M Smatt', type: 'Water Base / Premium Wood & Metal', variants: [
-        { name: 'White',  prices: { '0.9L': 167900, '5L': 837600 } },
-        { name: 'Base A', prices: { '0.9L': 159800, '5L': 796700 } },
-        { name: 'Base B', prices: { '0.9L': 140000, '5L': 696900 } },
-        { name: 'Base C', prices: { '0.9L': 131800, '5L': 658500 } },
-      ]},
+   },
+   {
+    "name": "Jotashield Antifade",
+    "type": "Water Base / Pure Acrylic",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "2.5L": 454100,
+       "20L": 3347700
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "2.5L": 416400,
+       "20L": 3081850
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "2.5L": 386000,
+       "20L": 2688600
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 366200,
+       "20L": 2508450
+      }
+     },
+     {
+      "name": "Base Bright Yellow",
+      "prices": {
+       "2.5L": 694800,
+       "20L": 5180400
+      }
+     },
+     {
+      "name": "Base Golden Yellow",
+      "prices": {
+       "2.5L": 569200,
+       "20L": 4242700
+      }
+     },
+     {
+      "name": "Jotashield Gold",
+      "prices": {
+       "1L": 403000
+      }
+     }
     ]
-  },
-  primer: {
-    label: 'Primer',
-    products: [
-      { name: 'Citoprimer 09', type: 'Pliolite Solvent Base / Alkali Resistance', variants: [
-        { name: '', prices: { '2.5L': 303200, '20L': 2369100 } },
-      ]},
-      { name: 'Ultra Primer', type: 'Superior Water Base Primer', variants: [
-        { name: '', prices: { '2.5L': 248900, '20L': 1885500 } },
-      ]},
-      { name: 'Gardex Primer / Zinc Phosphate', type: 'Anti Rust Solvent Base Primer', variants: [
-        { name: '', prices: { '1L': 99200, '5L': 530200 } },
-      ]},
-      { name: 'Jotashield Primer', type: 'Water Base / Premium Exterior Alkali Resistance', variants: [
-        { name: '', prices: { '2.5L': 184250, '20L': 1401200 } },
-      ]},
-      { name: 'Majestic Primer (Walls)', type: 'Water Base / Premium Interior Alkali Resistance', variants: [
-        { name: '', prices: { '2.5L': 173000, '20L': 1286800 } },
-      ]},
-      { name: 'Majestic Primer Wood & Trims', type: 'Water Base / Premium Alkali Resistance', variants: [
-        { name: '', prices: { '1L': 102300, '5L': 463500 } },
-      ]},
-      { name: 'Tough Shield Primer', type: 'Water Base / Medium Exterior Alkali Resistance', variants: [
-        { name: '', prices: { '3.5L': 217500, '18L': 1013500 } },
-      ]},
-      { name: 'Essence Easy Primer', type: 'Water Base / Medium Alkali Resistance', variants: [
-        { name: '', prices: { '3.5L': 206600, '18L': 962700 } },
-      ]},
-      { name: 'Jotaplast Primer', type: 'Water Base / Economy Interior Alkali Resistance', variants: [
-        { name: '', prices: { '3.5L': 145800, '18L': 645600 } },
-      ]},
+   },
+   {
+    "name": "Tough Shield Max",
+    "type": "Water Base / Modified Acrylic",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "3.5L": 394800,
+       "18L": 1971500
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "3.5L": 367900,
+       "18L": 1854400
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "3.5L": 343500,
+       "18L": 1661900
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "3.5L": 306900,
+       "18L": 1510950
+      }
+     }
     ]
-  },
-  thinner: {
-    label: 'Thinner',
-    products: [
-      { name: 'Gardex Thinner', type: '', variants: [
-        { name: '', prices: { '1L': 84000, '5L': 382700 } },
-      ]},
-      { name: 'Thinner No.7', type: '', variants: [
-        { name: '', prices: { '1L': 85000, '5L': 389850 } },
-      ]},
+   },
+   {
+    "name": "Tough Shield",
+    "type": "Water Base / Modified Acrylic",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "3.5L": 277500,
+       "18L": 1266900
+      }
+     },
+     {
+      "name": "Base AA",
+      "prices": {
+       "3.5L": 257250,
+       "18L": 1198200
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "3.5L": 241900,
+       "18L": 1125700
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "3.5L": 200200,
+       "18L": 928400
+      }
+     }
     ]
-  },
-  tinter: {
-    label: 'Multicolor Tinter',
-    tinters: [
-      { name: 'Tinter SV',   price: 228500 }, { name: 'Tinter OK',   price: 226700 },
-      { name: 'Tinter RB',   price: 240000 }, { name: 'Tinter SS',   price: 314500 },
-      { name: 'Tinter BV',   price: 333200 }, { name: 'Tinter FS',   price: 349100 },
-      { name: 'Tinter HT',   price: 333200 }, { name: 'Tinter BS',   price: 420400 },
-      { name: 'Tinter GV',   price: 403300 }, { name: 'Tinter RY',   price: 389500 },
-      { name: 'Tinter GI',   price: 438300 }, { name: 'Tinter ST',   price: 652000 },
-      { name: 'Tinter GS',   price: 821500 }, { name: 'Tinter MA',   price: 925500 },
-      { name: 'Tinter GO',   price: 1005100 },{ name: 'Tinter RE',   price: 1073600 },
-      { name: 'Tinter RS 12',price: 1265400 },{ name: 'Tinter BF',   price: 2163800 },
-      { name: 'Tinter YC',   price: 2163800 },
+   },
+   {
+    "name": "Waterguard",
+    "type": "New Tintable Waterproofing Paint",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "1L": 106900,
+       "3.5L": 373800,
+       "15L": 1573950
+      }
+     },
+     {
+      "name": "Black",
+      "prices": {
+       "1L": 106900,
+       "3.5L": 373800,
+       "15L": 1573950
+      }
+     },
+     {
+      "name": "Base AA",
+      "prices": {
+       "1L": 81500,
+       "3.5L": 283900,
+       "15L": 1201400
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "1L": 79000,
+       "3.5L": 272800,
+       "15L": 1150300
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "1L": 72600,
+       "3.5L": 250500,
+       "15L": 1055900
+      }
+     }
     ]
-  }
+   },
+   {
+    "name": "Pioneer 200 Matt",
+    "type": "Solvent Base / Syntetic Acrylic",
+    "variants": [
+     {
+      "name": "White & Standard Color",
+      "prices": {
+       "5L": 992500,
+       "20L": 3721100
+      }
+     }
+    ]
+   },
+   {
+    "name": "Jotaroof HR",
+    "type": "Water Base",
+    "variants": [
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 275200,
+       "20L": 2090400
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "interior": {
+  "label": "Interior Paint",
+  "products": [
+   {
+    "name": "Majestic Pure Color",
+    "type": "Water Base / Pure Acrylic",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "2.5L": 437000,
+       "20L": 3131900
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "2.5L": 410100,
+       "20L": 3044800
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "2.5L": 376200,
+       "20L": 2665400
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 356100,
+       "20L": 2476400
+      }
+     }
+    ]
+   },
+   {
+    "name": "Majestic Sense",
+    "type": "Water Base / Pure Acrylic / Elastomeric",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "2.5L": 400400,
+       "20L": 2874900
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "2.5L": 379600,
+       "20L": 2832700
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "2.5L": 345200,
+       "20L": 2492400
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 326700,
+       "20L": 2347600
+      }
+     }
+    ]
+   },
+   {
+    "name": "Majestic True Beauty Sheen",
+    "type": "Water Base / Pure Acrylic · NEW PRODUCT",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "2.5L": 372100,
+       "20L": 2530700
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "2.5L": 348800,
+       "20L": 2359300
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "2.5L": 302300,
+       "20L": 2216600
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 277600,
+       "20L": 2073000
+      }
+     }
+    ]
+   },
+   {
+    "name": "Majestic True Beauty Matt",
+    "type": "Water Base / Pure Acrylic · NEW PRODUCT",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "2.5L": 372100,
+       "20L": 2530700
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "2.5L": 348800,
+       "20L": 2359300
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "2.5L": 302300,
+       "20L": 2216600
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 277600,
+       "20L": 2073000
+      }
+     }
+    ]
+   },
+   {
+    "name": "Essence Coverplus Sheen",
+    "type": "Water Base / Modified Acrylic",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "3.5L": 341400,
+       "18L": 1499000
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "3.5L": 336100,
+       "18L": 1323200
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "3.5L": 317200,
+       "18L": 1225700
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "3.5L": 275900,
+       "18L": 1085000
+      }
+     }
+    ]
+   },
+   {
+    "name": "Essence Easy Wipe",
+    "type": "Water Base / Modified Acrylic",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "3.5L": 258700,
+       "18L": 1199400
+      }
+     },
+     {
+      "name": "Base AA",
+      "prices": {
+       "3.5L": 233100,
+       "18L": 1080900
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "3.5L": 227000,
+       "18L": 1051700
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "3.5L": 190300,
+       "18L": 879300
+      }
+     }
+    ]
+   },
+   {
+    "name": "Essence Easy Ceiling",
+    "type": "Water Base / Ceiling Paint",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "3.5L": 242700,
+       "18L": 1090000
+      }
+     },
+     {
+      "name": "Celestial White",
+      "prices": {
+       "3.5L": 242700,
+       "18L": 1090000
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "3.5L": 195700,
+       "18L": 877000
+      }
+     }
+    ]
+   },
+   {
+    "name": "Jotaplast",
+    "type": "Modified Acrylic Emulsion",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "3.5L": 199400,
+       "18L": 902700
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "3.5L": 195700,
+       "18L": 877000
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "oldstock": {
+  "label": "Old Stock · Discontinued",
+  "products": [
+   {
+    "name": "Majestic True Beauty Sheen · OLD",
+    "type": "Discontinued · 15 May 2026 price · max 15% discount",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "2.5L": 361300,
+       "20L": 2457000
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "2.5L": 338700,
+       "20L": 2290800
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "2.5L": 293550,
+       "20L": 2152100
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 264400,
+       "20L": 2012700
+      }
+     },
+     {
+      "name": "Base Yellow",
+      "prices": {
+       "2.5L": 533950,
+       "20L": 3983500
+      }
+     }
+    ]
+   },
+   {
+    "name": "Majestic True Beauty Matt · OLD",
+    "type": "Discontinued · 15 May 2026 price · max 15% discount",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "2.5L": 307300,
+       "20L": 2251700
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "2.5L": 298300,
+       "20L": 2152700
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "2.5L": 257400,
+       "20L": 1977000
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "2.5L": 223000,
+       "20L": 1714400
+      }
+     },
+     {
+      "name": "Base Yellow",
+      "prices": {
+       "2.5L": 464500,
+       "20L": 3529600
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "wm": {
+  "label": "Wood & Metal Paint",
+  "products": [
+   {
+    "name": "Gardex Premium Gloss/Semi Gloss",
+    "type": "Solvent Base / Alkyd Enamel",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "0.9L": 140500,
+       "5L": 705900
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "0.9L": 138700,
+       "5L": 693400
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "0.9L": 129300,
+       "5L": 645900
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "0.9L": 115300,
+       "5L": 576300
+      }
+     },
+     {
+      "name": "Base Yellow",
+      "prices": {
+       "0.9L": 159400,
+       "5L": 797100
+      }
+     }
+    ]
+   },
+   {
+    "name": "Essence Hi-Gloss",
+    "type": "Solvent Base / Medium Alkyd Enamel",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "0.9L": 119900,
+       "5L": 599550
+      }
+     },
+     {
+      "name": "Black",
+      "prices": {
+       "0.9L": 119900,
+       "5L": 599550
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "0.9L": 119100,
+       "5L": 595800
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "0.9L": 103800,
+       "5L": 519200
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "0.9L": 97300,
+       "5L": 487000
+      }
+     }
+    ]
+   },
+   {
+    "name": "Majestic Supreme W&M Gloss",
+    "type": "Water Base / Premium Wood & Metal",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "0.9L": 176300,
+       "5L": 879500
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "0.9L": 167800,
+       "5L": 836500
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "0.9L": 147000,
+       "5L": 731700
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "0.9L": 138400,
+       "5L": 691400
+      }
+     }
+    ]
+   },
+   {
+    "name": "Majestic Supreme W&M Smatt",
+    "type": "Water Base / Premium Wood & Metal",
+    "variants": [
+     {
+      "name": "White",
+      "prices": {
+       "0.9L": 176300,
+       "5L": 879500
+      }
+     },
+     {
+      "name": "Base A",
+      "prices": {
+       "0.9L": 167800,
+       "5L": 836500
+      }
+     },
+     {
+      "name": "Base B",
+      "prices": {
+       "0.9L": 147000,
+       "5L": 731700
+      }
+     },
+     {
+      "name": "Base C",
+      "prices": {
+       "0.9L": 138400,
+       "5L": 691400
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "primer": {
+  "label": "Primer",
+  "products": [
+   {
+    "name": "Citoprimer 09",
+    "type": "Pliolite Solvent Base / Alkali Resistance",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "2.5L": 318400,
+       "20L": 2487600
+      }
+     }
+    ]
+   },
+   {
+    "name": "Ultra Primer",
+    "type": "Superior Water Base Primer",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "2.5L": 261300,
+       "20L": 1979800
+      }
+     }
+    ]
+   },
+   {
+    "name": "Gardex Primer / Zinc Phosphate",
+    "type": "Anti Rust Solvent Base Primer",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "1L": 104200,
+       "5L": 556700
+      }
+     }
+    ]
+   },
+   {
+    "name": "Jotashield Primer",
+    "type": "Water Base / Premium Exterior Alkali Resistance",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "2.5L": 193500,
+       "20L": 1471300
+      }
+     }
+    ]
+   },
+   {
+    "name": "Majestic Primer (Walls)",
+    "type": "Water Base / Premium Interior Alkali Resistance",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "2.5L": 181650,
+       "20L": 1351100
+      }
+     }
+    ]
+   },
+   {
+    "name": "Majestic Primer Wood & Trims",
+    "type": "Water Base / Premium Alkali Resistance",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "1L": 107400,
+       "5L": 486700
+      }
+     }
+    ]
+   },
+   {
+    "name": "Tough Shield Primer",
+    "type": "Water Base / Medium Exterior Alkali Resistance",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "3.5L": 228400,
+       "18L": 1064200
+      }
+     }
+    ]
+   },
+   {
+    "name": "Essence Easy Primer",
+    "type": "Water Base / Medium Alkali Resistance",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "3.5L": 216900,
+       "18L": 1010800
+      }
+     }
+    ]
+   },
+   {
+    "name": "Jotaplast Primer",
+    "type": "Water Base / Economy Interior Alkali Resistance",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "3.5L": 153100,
+       "18L": 677900
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "thinner": {
+  "label": "Thinner",
+  "products": [
+   {
+    "name": "Gardex Thinner",
+    "type": "",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "1L": 84000,
+       "5L": 382700
+      }
+     }
+    ]
+   },
+   {
+    "name": "Thinner No.7",
+    "type": "",
+    "variants": [
+     {
+      "name": "",
+      "prices": {
+       "1L": 85000,
+       "5L": 389850
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tinter": {
+  "label": "Multicolor Tinter",
+  "tinters": [
+   {
+    "name": "Tinter SV",
+    "price": 228500
+   },
+   {
+    "name": "Tinter OK",
+    "price": 226700
+   },
+   {
+    "name": "Tinter RB",
+    "price": 240000
+   },
+   {
+    "name": "Tinter SS",
+    "price": 314500
+   },
+   {
+    "name": "Tinter BV",
+    "price": 333200
+   },
+   {
+    "name": "Tinter FS",
+    "price": 349100
+   },
+   {
+    "name": "Tinter HT",
+    "price": 333200
+   },
+   {
+    "name": "Tinter BS",
+    "price": 420400
+   },
+   {
+    "name": "Tinter GV",
+    "price": 403300
+   },
+   {
+    "name": "Tinter RY",
+    "price": 389500
+   },
+   {
+    "name": "Tinter GI",
+    "price": 438300
+   },
+   {
+    "name": "Tinter ST",
+    "price": 652000
+   },
+   {
+    "name": "Tinter GS",
+    "price": 821500
+   },
+   {
+    "name": "Tinter MA",
+    "price": 925500
+   },
+   {
+    "name": "Tinter GO",
+    "price": 1005100
+   },
+   {
+    "name": "Tinter RE",
+    "price": 1073600
+   },
+   {
+    "name": "Tinter RS 12",
+    "price": 1265400
+   },
+   {
+    "name": "Tinter BF",
+    "price": 2163800
+   },
+   {
+    "name": "Tinter YC",
+    "price": 2163800
+   }
+  ]
+ }
 };
 
 let currentCat = 'all';
@@ -474,29 +1284,7 @@ function applyFilters() {
   document.getElementById('empty-search').style.display = anyVisible ? 'none' : 'block';
 }
 
-// 1 Dec 2026 list (Ref 3195/JILD/1126/JVSMKS). Old Stock and Tinter keep their 15 May prices.
-const DEC = {"Jotashield Infinity|White|2.5L": 550300, "Jotashield Infinity|White|20L": 3884600, "Jotashield Infinity|Base A|2.5L": 539600, "Jotashield Infinity|Base A|20L": 3823400, "Jotashield Infinity|Base B|2.5L": 504600, "Jotashield Infinity|Base B|20L": 3501200, "Jotashield Infinity|Base C|2.5L": 483700, "Jotashield Infinity|Base C|20L": 3280200, "Jotashield Ultra Clean|White|2.5L": 470300, "Jotashield Ultra Clean|White|20L": 3465800, "Jotashield Ultra Clean|Base A|2.5L": 462500, "Jotashield Ultra Clean|Base A|20L": 3279600, "Jotashield Ultra Clean|Base B|2.5L": 432500, "Jotashield Ultra Clean|Base B|20L": 3002500, "Jotashield Ultra Clean|Base C|2.5L": 414900, "Jotashield Ultra Clean|Base C|20L": 2812950, "Jotashield Flex|White|2.5L": 468200, "Jotashield Flex|White|20L": 3429500, "Jotashield Flex|Base A|2.5L": 473550, "Jotashield Flex|Base A|20L": 3384900, "Jotashield Flex|Base B|2.5L": 426300, "Jotashield Flex|Base B|20L": 2879300, "Jotashield Flex|Base C|2.5L": 408000, "Jotashield Flex|Base C|20L": 2696400, "Jotashield Antifade|White|2.5L": 454100, "Jotashield Antifade|White|20L": 3347700, "Jotashield Antifade|Base A|2.5L": 416400, "Jotashield Antifade|Base A|20L": 3081850, "Jotashield Antifade|Base B|2.5L": 386000, "Jotashield Antifade|Base B|20L": 2688600, "Jotashield Antifade|Base C|2.5L": 366200, "Jotashield Antifade|Base C|20L": 2508450, "Jotashield Antifade|Base Bright Yellow|2.5L": 694800, "Jotashield Antifade|Base Bright Yellow|20L": 5180400, "Jotashield Antifade|Base Golden Yellow|2.5L": 569200, "Jotashield Antifade|Base Golden Yellow|20L": 4242700, "Jotashield Antifade|Jotashield Gold|1L": 403000, "Tough Shield Max|White|3.5L": 394800, "Tough Shield Max|White|18L": 1971500, "Tough Shield Max|Base A|3.5L": 367900, "Tough Shield Max|Base A|18L": 1854400, "Tough Shield Max|Base B|3.5L": 343500, "Tough Shield Max|Base B|18L": 1661900, "Tough Shield Max|Base C|3.5L": 306900, "Tough Shield Max|Base C|18L": 1510950, "Tough Shield|White|3.5L": 277500, "Tough Shield|White|18L": 1266900, "Tough Shield|Base AA|3.5L": 257250, "Tough Shield|Base AA|18L": 1198200, "Tough Shield|Base A|3.5L": 241900, "Tough Shield|Base A|18L": 1125700, "Tough Shield|Base C|3.5L": 200200, "Tough Shield|Base C|18L": 928400, "Waterguard|White|1L": 106900, "Waterguard|White|3.5L": 373800, "Waterguard|White|15L": 1573950, "Waterguard|Black|1L": 106900, "Waterguard|Black|3.5L": 373800, "Waterguard|Black|15L": 1573950, "Waterguard|Base AA|1L": 81500, "Waterguard|Base AA|3.5L": 283900, "Waterguard|Base AA|15L": 1201400, "Waterguard|Base A|1L": 79000, "Waterguard|Base A|3.5L": 272800, "Waterguard|Base A|15L": 1150300, "Waterguard|Base C|1L": 72600, "Waterguard|Base C|3.5L": 250500, "Waterguard|Base C|15L": 1055900, "Pioneer 200 Matt|White & Standard Color|5L": 992500, "Pioneer 200 Matt|White & Standard Color|20L": 3721100, "Jotaroof HR|Base C|2.5L": 275200, "Jotaroof HR|Base C|20L": 2090400, "Majestic Pure Color|White|2.5L": 437000, "Majestic Pure Color|White|20L": 3131900, "Majestic Pure Color|Base A|2.5L": 410100, "Majestic Pure Color|Base A|20L": 3044800, "Majestic Pure Color|Base B|2.5L": 376200, "Majestic Pure Color|Base B|20L": 2665400, "Majestic Pure Color|Base C|2.5L": 356100, "Majestic Pure Color|Base C|20L": 2476400, "Majestic Sense|White|2.5L": 400400, "Majestic Sense|White|20L": 2874900, "Majestic Sense|Base A|2.5L": 379600, "Majestic Sense|Base A|20L": 2832700, "Majestic Sense|Base B|2.5L": 345200, "Majestic Sense|Base B|20L": 2492400, "Majestic Sense|Base C|2.5L": 326700, "Majestic Sense|Base C|20L": 2347600, "Majestic True Beauty Sheen|White|2.5L": 372100, "Majestic True Beauty Sheen|White|20L": 2530700, "Majestic True Beauty Sheen|Base A|2.5L": 348800, "Majestic True Beauty Sheen|Base A|20L": 2359300, "Majestic True Beauty Sheen|Base B|2.5L": 302300, "Majestic True Beauty Sheen|Base B|20L": 2216600, "Majestic True Beauty Sheen|Base C|2.5L": 277600, "Majestic True Beauty Sheen|Base C|20L": 2073000, "Majestic True Beauty Matt|White|2.5L": 372100, "Majestic True Beauty Matt|White|20L": 2530700, "Majestic True Beauty Matt|Base A|2.5L": 348800, "Majestic True Beauty Matt|Base A|20L": 2359300, "Majestic True Beauty Matt|Base B|2.5L": 302300, "Majestic True Beauty Matt|Base B|20L": 2216600, "Majestic True Beauty Matt|Base C|2.5L": 277600, "Majestic True Beauty Matt|Base C|20L": 2073000, "Essence Coverplus Sheen|White|3.5L": 341400, "Essence Coverplus Sheen|White|18L": 1499000, "Essence Coverplus Sheen|Base A|3.5L": 336100, "Essence Coverplus Sheen|Base A|18L": 1323200, "Essence Coverplus Sheen|Base B|3.5L": 317200, "Essence Coverplus Sheen|Base B|18L": 1225700, "Essence Coverplus Sheen|Base C|3.5L": 275900, "Essence Coverplus Sheen|Base C|18L": 1085000, "Essence Easy Wipe|White|3.5L": 258700, "Essence Easy Wipe|White|18L": 1199400, "Essence Easy Wipe|Base AA|3.5L": 233100, "Essence Easy Wipe|Base AA|18L": 1080900, "Essence Easy Wipe|Base A|3.5L": 227000, "Essence Easy Wipe|Base A|18L": 1051700, "Essence Easy Wipe|Base C|3.5L": 190300, "Essence Easy Wipe|Base C|18L": 879300, "Essence Easy Ceiling|White|3.5L": 242700, "Essence Easy Ceiling|White|18L": 1090000, "Essence Easy Ceiling|Celestial White|3.5L": 242700, "Essence Easy Ceiling|Celestial White|18L": 1090000, "Essence Easy Ceiling|Base A|3.5L": 195700, "Essence Easy Ceiling|Base A|18L": 877000, "Jotaplast|White|3.5L": 199400, "Jotaplast|White|18L": 902700, "Jotaplast|Base A|3.5L": 195700, "Jotaplast|Base A|18L": 877000, "Gardex Premium Gloss/Semi Gloss|White|0.9L": 140500, "Gardex Premium Gloss/Semi Gloss|White|5L": 705900, "Gardex Premium Gloss/Semi Gloss|Base A|0.9L": 138700, "Gardex Premium Gloss/Semi Gloss|Base A|5L": 693400, "Gardex Premium Gloss/Semi Gloss|Base B|0.9L": 129300, "Gardex Premium Gloss/Semi Gloss|Base B|5L": 645900, "Gardex Premium Gloss/Semi Gloss|Base C|0.9L": 115300, "Gardex Premium Gloss/Semi Gloss|Base C|5L": 576300, "Gardex Premium Gloss/Semi Gloss|Base Yellow|0.9L": 159400, "Gardex Premium Gloss/Semi Gloss|Base Yellow|5L": 797100, "Essence Hi-Gloss|White|0.9L": 119900, "Essence Hi-Gloss|White|5L": 599550, "Essence Hi-Gloss|Black|0.9L": 119900, "Essence Hi-Gloss|Black|5L": 599550, "Essence Hi-Gloss|Base A|0.9L": 119100, "Essence Hi-Gloss|Base A|5L": 595800, "Essence Hi-Gloss|Base B|0.9L": 103800, "Essence Hi-Gloss|Base B|5L": 519200, "Essence Hi-Gloss|Base C|0.9L": 97300, "Essence Hi-Gloss|Base C|5L": 487000, "Majestic Supreme W&M Gloss|White|0.9L": 176300, "Majestic Supreme W&M Gloss|White|5L": 879500, "Majestic Supreme W&M Gloss|Base A|0.9L": 167800, "Majestic Supreme W&M Gloss|Base A|5L": 836500, "Majestic Supreme W&M Gloss|Base B|0.9L": 147000, "Majestic Supreme W&M Gloss|Base B|5L": 731700, "Majestic Supreme W&M Gloss|Base C|0.9L": 138400, "Majestic Supreme W&M Gloss|Base C|5L": 691400, "Majestic Supreme W&M Smatt|White|0.9L": 176300, "Majestic Supreme W&M Smatt|White|5L": 879500, "Majestic Supreme W&M Smatt|Base A|0.9L": 167800, "Majestic Supreme W&M Smatt|Base A|5L": 836500, "Majestic Supreme W&M Smatt|Base B|0.9L": 147000, "Majestic Supreme W&M Smatt|Base B|5L": 731700, "Majestic Supreme W&M Smatt|Base C|0.9L": 138400, "Majestic Supreme W&M Smatt|Base C|5L": 691400, "Citoprimer 09||2.5L": 318400, "Citoprimer 09||20L": 2487600, "Ultra Primer||2.5L": 261300, "Ultra Primer||20L": 1979800, "Gardex Primer / Zinc Phosphate||1L": 104200, "Gardex Primer / Zinc Phosphate||5L": 556700, "Jotashield Primer||2.5L": 193500, "Jotashield Primer||20L": 1471300, "Majestic Primer (Walls)||2.5L": 181650, "Majestic Primer (Walls)||20L": 1351100, "Majestic Primer Wood & Trims||1L": 107400, "Majestic Primer Wood & Trims||5L": 486700, "Tough Shield Primer||3.5L": 228400, "Tough Shield Primer||18L": 1064200, "Essence Easy Primer||3.5L": 216900, "Essence Easy Primer||18L": 1010800, "Jotaplast Primer||3.5L": 153100, "Jotaplast Primer||18L": 677900, "Gardex Thinner||1L": 84000, "Gardex Thinner||5L": 382700, "Thinner No.7||1L": 85000, "Thinner No.7||5L": 389850};
-const ORIG = JSON.parse(JSON.stringify(DATA));
-let priceDate = 0;
-function setDate(d) {
-  priceDate = d;
-  for (const [ck, c] of Object.entries(DATA)) {
-    if (!c.products) continue;
-    c.products.forEach((p, pi) => p.variants.forEach((v, vi) => {
-      for (const s in v.prices) {
-        const o = ORIG[ck].products[pi].variants[vi].prices[s];
-        const k = `${p.name}|${v.name}|${s}`;
-        v.prices[s] = (d && DEC[k]) ? DEC[k] : o;
-      }
-    }));
-  }
-  document.getElementById('d-now').classList.toggle('active', d === 0);
-  document.getElementById('d-dec').classList.toggle('active', d === 1);
-  document.getElementById('hdr-sub').textContent = 'Jotun Decorative · Effective ' + (d ? '1 Dec 2026' : '24 Oct 2026');
-  document.getElementById('ref-no').textContent = 'Ref: ' + (d ? '3195/JILD/1126/JVSMKS' : '2809/JILD/1026/JVSMKS');
-  renderAll(); applyFilters();
-}
-setDate(new Date() >= new Date(2026, 11, 1) ? 1 : 0);
+renderAll();
 </script>
 </body>
 </html>
