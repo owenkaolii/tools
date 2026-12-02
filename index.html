@@ -36,6 +36,9 @@ header { background: var(--text); padding: 18px 20px 16px; }
 .tool-arrow { color: var(--dim); font-size: 20px; flex-shrink: 0; }
 .tools-divider { font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 500; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; margin-top: 4px; }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1A1814">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -117,5 +120,6 @@ header { background: var(--text); padding: 18px 20px 16px; }
   </a>
 </div>
 
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>

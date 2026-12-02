@@ -245,6 +245,9 @@ main { max-width: 600px; margin: 0 auto; padding: 16px 16px 60px; }
 .home-btn:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.3);color:#fff}
 .home-btn svg{width:13px;height:13px}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1A1814">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -597,5 +600,6 @@ function deleteColor(id) {
 
 addColor();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>

@@ -113,6 +113,9 @@ table.q tr.total td{font-weight:700;background:#f4f6f8}
   @page{size:A4 landscape;margin:10mm}
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1A1814">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <header><div class="wrap" style="padding:0">
@@ -421,5 +424,6 @@ loadState();
 if(!$("q-date").value)$("q-date").value=new Date().toISOString().slice(0,10);
 render();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>

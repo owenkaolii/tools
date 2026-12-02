@@ -191,6 +191,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   .sync-msg.err{color:#B4231F}
   .sync-msg.ok{color:#166534}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1A1814">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -784,5 +787,6 @@ document.getElementById("sync-pass").addEventListener("keydown",function(e){ if(
 initSync();
 
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>

@@ -53,6 +53,9 @@ h1{font-family:var(--display);font-size:22px;font-weight:600}
 .tag.new{background:var(--greenbg);color:var(--green)}
 .tag.over{background:var(--amberbg);color:var(--amber)}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1A1814">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <header>
@@ -198,5 +201,6 @@ function doRestore(){
 })();
 renderList();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>

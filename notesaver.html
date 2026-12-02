@@ -60,6 +60,9 @@
   .note{font-size:12px;color:var(--muted);background:var(--greenbg);border:0.5px solid #CDE9D5;border-radius:8px;padding:9px 11px;margin-top:1rem;line-height:1.55}
   .note b{color:var(--green)}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1A1814">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <header>
@@ -175,5 +178,6 @@ go.onclick=async()=>{
   go.disabled=false;
 };
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>
