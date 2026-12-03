@@ -1,5 +1,5 @@
 // Offline support for Jotun Tools. Bump VERSION to force a full refresh of the cache.
-const VERSION = 'v4-2026-12-03';
+const VERSION = 'v5-2026-12-03';
 const CACHE = 'jotun-tools-' + VERSION;
 const PAGES = ['./', './index.html', './pricelookup.html', './pricelistgenerator.html', './pricelistlookup.html',
   './quotation.html', './areacalculator.html', './moisturesurvey.html', './notesaver.html', './backup.html',
