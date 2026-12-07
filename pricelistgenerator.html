@@ -238,6 +238,7 @@ main { max-width: 600px; margin: 0 auto; padding: 16px 16px 60px; }
 .db-status.no { background:#FBF0E4; color:#9C5700; }
 .pack-input.auto { color:#1A7A3A; }
 .pack-input.edited { border-color:#C98A2B; }
+  .base-chip { display:inline-block; margin-left:6px; padding:1px 6px; border-radius:8px; font-size:10px; font-weight:600; background:#e8eef7; color:#2a4a7a; vertical-align:middle; }
 .edit-mark { font-size:10px; color:#C98A2B; margin-left:6px; }
 .na-note { font-size:11px; color:var(--muted); font-style:italic; margin-bottom:6px; }
 .reset-btn { font-size:10px; color:var(--muted); background:none; border:none; cursor:pointer; text-decoration:underline; margin-left:auto; }
@@ -519,9 +520,14 @@ function renderPriceInputs(id, cat) {
                oninput="onPriceEdit(${id},'${cat}',${i},'${pack}',this)">
       </div>`; }).join('');
     const showNote = STATE[id].code && note && p.db;
+    let baseChip = '';
+    if (STATE[id].code && p.db && !p.plain) {
+      const rr = findRecipe(STATE[id].code, p);
+      if (rr) baseChip = `<span class="base-chip">Base ${rr[2]}</span>`;
+    }
     html += `<div class="prod-prices">
       <div class="prod-prices-header">
-        <span class="prod-prices-name">${p.name}${anyEdit ? '<span class="edit-mark">● diubah</span>' : ''}</span>
+        <span class="prod-prices-name">${p.name}${baseChip}${anyEdit ? '<span class="edit-mark">● diubah</span>' : ''}</span>
         ${anyEdit ? `<button class="reset-btn" onclick="resetProd(${id},'${cat}',${i})">reset</button>` :
           (p.tagline ? `<span class="prod-prices-tagline">${p.tagline}</span>` : '')}
       </div>
