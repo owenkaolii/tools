@@ -89,7 +89,8 @@ main { max-width: 600px; margin: 0 auto; padding: 16px 16px 60px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* ── Category tabs ── */
-.cat-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.cat-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+.cat-tabs .cat-tab { text-align: center; padding: 9px 4px; font-size: 13px; }
 .cat-tab {
   padding: 6px 12px; border-radius: 4px;
   font-size: 12px; font-weight: 600;
@@ -102,7 +103,8 @@ main { max-width: 600px; margin: 0 auto; padding: 16px 16px 60px; }
 .cat-tab.active { background: var(--text); border-color: var(--text); color: #fff; }
 
 /* ── Product toggles ── */
-.product-toggles { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.product-toggles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 14px; }
+.product-toggles .prod-toggle { display: flex; align-items: center; justify-content: center; text-align: center; padding: 9px 6px; font-size: 13px; min-height: 40px; }
 .prod-toggle {
   padding: 5px 10px; border-radius: 4px;
   font-size: 12px; font-weight: 500;
