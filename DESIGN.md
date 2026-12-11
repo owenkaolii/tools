@@ -42,4 +42,4 @@ Space Grotesk, DM Sans, Inter, cream #F4F1EA-type backgrounds without a reason, 
 3. Test at phone width (390px) and on the cheapest staff phone, in shop light.
 
 ## Backups
-- pricelistgenerator_classic.html: the design before Dec 2026 (frozen; prices not updated).
+- pricelistgenerator_classic.html, areacalculator_classic.html: designs before Dec 2026 (frozen; prices not updated).

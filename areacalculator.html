@@ -389,6 +389,33 @@
 .home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 13px 6px 10px;margin-bottom:12px;background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.14);border-radius:4px;color:rgba(255,255,255,0.65);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:12px;font-weight:600;text-decoration:none;transition:all 0.15s}
 .home-btn:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.3);color:#fff}
 .home-btn svg{width:13px;height:13px}
+
+/* ── simplified rows (Dec 2026) ── */
+main { padding-bottom: 130px !important; }
+.row-card { background:#fff; border:1px solid var(--border2); border-radius:4px; padding:12px; margin-bottom:10px; }
+.row-in { display:grid; grid-template-columns: 1fr 88px 28px; gap:10px; align-items:end; }
+.row-in label { display:block; font-size:12px; color:var(--muted); margin-bottom:2px; }
+.row-in select, .row-in input { width:100%; font:inherit; font-size:16px; color:var(--text); background:transparent; border:none; border-bottom:1px solid var(--border2); border-radius:0; padding:5px 0; outline:none; -webkit-appearance:none; appearance:none; }
+.row-in input { text-align:right; }
+.row-in select:focus, .row-in input:focus { border-bottom-color:var(--text); }
+.row-x { background:none; border:none; font-size:20px; color:var(--muted); cursor:pointer; padding-bottom:4px; }
+.row-res:empty { display:none; }
+.row-res { margin-top:12px; }
+.ans-packs { font-size:17px; font-weight:600; }
+.ans-line { display:flex; justify-content:space-between; align-items:baseline; }
+.ans-l { font-size:14px; color:var(--muted); }
+.ans-rp { font-size:20px; font-weight:600; }
+.ans-range, .ans-sub { font-size:13px; color:var(--muted); margin-top:6px; padding-top:6px; border-top:1px solid var(--border); }
+.ans-links { display:flex; gap:18px; margin-top:8px; font-size:14px; }
+.ans-links a { text-decoration:underline; cursor:pointer; color:var(--text); }
+.seg { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
+.seg button { font:inherit; font-size:14px; padding:8px 0; border:1px solid var(--border2); background:#fff; color:var(--text); border-radius:4px; cursor:pointer; }
+.seg button.on { background:var(--text); color:#fff; border-color:var(--text); }
+.price-box { margin-top:10px; padding-top:8px; border-top:1px solid var(--border); }
+.price-box.hidden, .hidden { display:none !important; }
+.price-note { font-size:12px; color:var(--muted); margin-bottom:6px; }
+.primer-opt { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:13px; color:var(--muted); background:none !important; border:none !important; padding:0 !important; }
+.add-row-btn { border-radius:4px; }
 </style>
 <script>/* html2canvas 1.4.1 (MIT) — bundled for offline use */
 /*!
@@ -426,14 +453,9 @@
 
 <main>
   <div id="rows-container"></div>
-  <button class="add-row-btn" onclick="addRow()">+ Add Row</button>
+  <button class="add-row-btn" onclick="addRow()">+ Add product</button>
 
-  <div class="legend">
-    <div class="legend-item"><div class="legend-dot" style="background:var(--worst-bg);border:1px solid var(--worst-bd)"></div> Worst = min coverage (order this)</div>
-    <div class="legend-item"><div class="legend-dot" style="background:var(--best-bg);border:1px solid var(--best-bd)"></div> Best = max coverage (minimum possible)</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#e0e0e0"></div> Pails ≥ 15L · Gallons 2.5–5L · Cans 0.9–1L</div>
-  </div>
-</main>
+  </main>
 
 <script>
 const PRODUCTS = {
@@ -498,183 +520,80 @@ function fmt(n) {
   return 'Rp ' + Math.round(n).toLocaleString('id-ID');
 }
 
-function renderQty(liters, bd, type) {
-  const { pails, gallons, cans } = bd;
-  const qtyItem = (num, label) => `
-    <div class="qty-item">
-      <div class="qty-num ${num === 0 ? 'zero' : ''}">${num}</div>
-      <div class="qty-label">${label}</div>
-    </div>`;
-  return `
-    <span class="liters-tag">${liters.toFixed(1)} L</span>
-    <div class="qty-grid">
-      ${qtyItem(pails,   'Pails')}
-      ${qtyItem(gallons, 'Gallons')}
-      ${qtyItem(cans,    'Cans')}
-    </div>`;
+function packText(bd){
+  const parts=[];
+  if(bd.pails) parts.push(bd.pails+' pail');
+  if(bd.gallons) parts.push(bd.gallons+' gallon');
+  if(bd.cans) parts.push(bd.cans+' can');
+  return parts.join(' + ') || '—';
 }
-
-function renderAvgQty(liters, bd) {
-  const { pails, gallons, cans } = bd;
-  const item = (num, label) => `
-    <div class="avg-qty-item">
-      <div class="avg-qty-num ${num === 0 ? 'zero' : ''}">${num}</div>
-      <div class="avg-qty-label">${label}</div>
-    </div>`;
-  return `
-    <span class="avg-liters-tag">${liters.toFixed(1)} L total</span>
-    <div class="avg-qty-grid">
-      ${item(pails,   'Pails')}
-      ${item(gallons, 'Gallons')}
-      ${item(cans,    'Cans')}
-    </div>`;
-}
-
-function calcCost(bd, pailPrice, gallonPrice, canPrice) {
-  return bd.pails * pailPrice + bd.gallons * gallonPrice + bd.cans * canPrice;
-}
+const MODE = {};      // id -> 'best' | 'avg' | 'worst' while detail is open
+const OPEN = {};      // id -> detail open?
+const MODE_NAME = {best:'Smooth', avg:'Normal', worst:'Rough'};
 
 function updateRow(id) {
-  const prodEl   = document.getElementById(`prod-${id}`);
-  const areaEl   = document.getElementById(`area-${id}`);
-  const avgEl    = document.getElementById(`avg-${id}`);
-  const worstEl  = document.getElementById(`worst-${id}`);
-  const bestEl   = document.getElementById(`best-${id}`);
-
-  const prodName = prodEl.value;
-  const area     = parseFloat(areaEl.value);
-  const p        = PRODUCTS[prodName];
-
-  const empty = `<div class="result-empty">Enter product and area</div>`;
-
-  if (!p || !area || area <= 0) {
-    avgEl.innerHTML   = `<div class="avg-label">Average</div>${empty}`;
-    worstEl.innerHTML = `<div class="result-label">Worst case</div>${empty}`;
-    bestEl.innerHTML  = `<div class="result-label">Best case</div>${empty}`;
-    const acEl = document.getElementById(`avg-cost-${id}`);
-    const wCostEl = document.getElementById(`worst-cost-${id}`);
-    const bCostEl = document.getElementById(`best-cost-${id}`);
-    if (acEl)    acEl.innerHTML    = `<div class="avg-cost-label">Average — total cost</div><div class="result-empty">—</div>`;
-    if (wCostEl) wCostEl.innerHTML = `<div class="cost-block-label">Worst</div><div class="cost-empty">—</div>`;
-    if (bCostEl) bCostEl.innerHTML = `<div class="cost-block-label">Best</div><div class="cost-empty">—</div>`;
-    return;
-  }
-
-  const coats  = getCoats(p);
-  const avgCov = (p.minCov + p.maxCov) / 2;
-  const avgL   = calcLiters(area, avgCov, coats);
-  const worstL = calcLiters(area, p.minCov, coats);
-  const bestL  = calcLiters(area, p.maxCov, coats);
-  const avgBd  = breakdown(avgL, p);
-  const wBd    = breakdown(worstL, p);
-  const bBd    = breakdown(bestL, p);
-
-  avgEl.innerHTML   = `<div class="avg-label">Average</div>${renderAvgQty(avgL, avgBd)}`;
-  worstEl.innerHTML = `<div class="result-label">Worst case</div>${renderQty(worstL, wBd, 'worst')}`;
-  bestEl.innerHTML  = `<div class="result-label">Best case</div>${renderQty(bestL, bBd, 'best')}`;
-
-  // Show/hide price inputs
-  const pailWrap   = document.getElementById(`price-pail-wrap-${id}`);
-  const gallonWrap = document.getElementById(`price-gallon-wrap-${id}`);
-  const canWrap    = document.getElementById(`price-can-wrap-${id}`);
-  if (pailWrap)   pailWrap.classList.toggle('hidden',   p.pailSz === 0);
-  if (gallonWrap) gallonWrap.classList.toggle('hidden', p.gallonSz === 0);
-  if (canWrap)    canWrap.classList.toggle('hidden',    p.canSz === 0);
-
-  /* Prefill with the white-base list price. White is the untinted price and
-     the sensible default; overwrite it with the machine price for a tinted
-     colour. Primers have no tinting at all, so their price is simply set. */
-  fillWhitePrices(id, p, prodName);
-
-  updateCost(id);
+  const p = PRODUCTS[document.getElementById(`prod-${id}`).value];
+  if (p) fillWhitePrices(id, p, document.getElementById(`prod-${id}`).value);
+  const pw = document.getElementById(`price-pail-wrap-${id}`);
+  const gw = document.getElementById(`price-gallon-wrap-${id}`);
+  const cw = document.getElementById(`price-can-wrap-${id}`);
+  if (p) { pw.classList.toggle('hidden', p.pailSz===0); gw.classList.toggle('hidden', p.gallonSz===0); cw.classList.toggle('hidden', p.canSz===0); }
+  renderRow(id);
   updateTotals();
 }
+function updateCost(id){ renderRow(id); updateTotals(); }
+
+function renderRow(id){
+  const res = document.getElementById(`res-${id}`);
+  const f = rowFigures(id);
+  const card = document.getElementById(`row-${id}`);
+  card.classList.toggle('filled', !!f);
+  if (!f) { res.innerHTML=''; return; }
+  const open = !!OPEN[id];
+  const k = open ? (MODE[id]||'avg') : 'avg';
+  const priced = f.cost.avg > 0;
+  let html = '';
+  if (open) {
+    html += `<div class="seg">${['best','avg','worst'].map(m=>
+      `<button class="${m===k?'on':''}" onclick="setMode(${id},'${m}')">${MODE_NAME[m]}</button>`).join('')}</div>`;
+  }
+  html += `<div class="ans-packs">${packText(f.bd[k])}</div>
+    <div class="ans-line"><span class="ans-l">${f.L[k].toFixed(1)} L</span>
+    <span class="ans-rp">${priced ? rp(f.cost[k]) : '—'}</span></div>`;
+  if (open) {
+    const pr=[];
+    if (f.p.pailSz>0) pr.push('Pail '+rp(f.pr.pail));
+    if (f.p.gallonSz>0) pr.push('Gallon '+rp(f.pr.gallon));
+    if (f.p.canSz>0) pr.push('Can '+rp(f.pr.can));
+    html += `<div class="ans-sub">${pr.join(' · ')}</div>`;
+  } else {
+    html += `<div class="ans-range">Range ${f.L.best.toFixed(1)}–${f.L.worst.toFixed(1)} L`
+      + (priced ? ` · ${rp(f.cost.best)}–${rp(f.cost.worst)}` : '') + `</div>`;
+  }
+  html += `<div class="ans-links"><a onclick="toggleDetail(${id})">${open?'Close':'Detail'}</a>
+    <a onclick="togglePrice(${id})">Edit price</a></div>`;
+  res.innerHTML = html;
+}
+function toggleDetail(id){ OPEN[id]=!OPEN[id]; MODE[id]='avg'; renderRow(id); }
+function setMode(id,m){ MODE[id]=m; renderRow(id); }
+function togglePrice(id){ document.getElementById(`price-box-${id}`).classList.toggle('hidden'); }
 
 /* Remember which product a row's prices belong to, so we only refill when the
    product actually changes — never overwriting a price you have just typed. */
 const ROW_PRODUCT = {};
 function fillWhitePrices(id, p, prodName) {
-  if (ROW_PRODUCT[id] === prodName) return;      // same product: leave prices alone
+  if (ROW_PRODUCT[id] === prodName) return;
   ROW_PRODUCT[id] = prodName;
   const set = (which, val) => {
     const el = document.getElementById(`price-${which}-${id}`);
     if (el) el.value = val > 0 ? val : '';
   };
-  set('pail',   p.pailPr   || 0);
-  set('gallon', p.gallonPr || 0);
-  set('can',    p.canPr    || 0);
+  set('pail', p.pailPr || 0); set('gallon', p.gallonPr || 0); set('can', p.canPr || 0);
   const note = document.getElementById(`price-note-${id}`);
   if (note) {
     const isPrimer = p.category === 'Primer' || p.category === 'W&M Primer';
-    note.textContent = isPrimer
-      ? 'List price — primer is not tinted.'
-      : 'White base list price — replace with the tinted price if the customer picks a colour.';
+    note.textContent = isPrimer ? 'List price. Primer is not tinted.' : 'White base list price. Change it if the customer picks a colour.';
   }
-}
-
-function updateCost(id) {
-  const prodEl = document.getElementById(`prod-${id}`);
-  const areaEl = document.getElementById(`area-${id}`);
-  const acEl   = document.getElementById(`avg-cost-${id}`);
-  const wCostEl= document.getElementById(`worst-cost-${id}`);
-  const bCostEl= document.getElementById(`best-cost-${id}`);
-
-  const prodName = prodEl.value;
-  const area     = parseFloat(areaEl.value);
-  const p        = PRODUCTS[prodName];
-  if (!p || !area || area <= 0) return;
-
-  const pailPrice   = parseFloat(document.getElementById(`price-pail-${id}`)?.value)   || 0;
-  const gallonPrice = parseFloat(document.getElementById(`price-gallon-${id}`)?.value) || 0;
-  const canPrice    = parseFloat(document.getElementById(`price-can-${id}`)?.value)    || 0;
-
-  if (!pailPrice && !gallonPrice && !canPrice) {
-    if (acEl)    acEl.innerHTML    = `<div class="avg-cost-label">Average — total cost</div><div class="result-empty" style="font-size:12px">Enter prices above</div>`;
-    if (wCostEl) wCostEl.innerHTML = `<div class="cost-block-label">Worst</div><div class="cost-empty">Enter prices</div>`;
-    if (bCostEl) bCostEl.innerHTML = `<div class="cost-block-label">Best</div><div class="cost-empty">Enter prices</div>`;
-    return;
-  }
-
-  const coats  = getCoats(p);
-  const avgCov = (p.minCov + p.maxCov) / 2;
-  const avgL   = calcLiters(area, avgCov, coats);
-  const worstL = calcLiters(area, p.minCov, coats);
-  const bestL  = calcLiters(area, p.maxCov, coats);
-  const avgBd  = breakdown(avgL, p);
-  const wBd    = breakdown(worstL, p);
-  const bBd    = breakdown(bestL, p);
-
-  const avgCost   = calcCost(avgBd,  pailPrice, gallonPrice, canPrice);
-  const worstCost = calcCost(wBd,    pailPrice, gallonPrice, canPrice);
-  const bestCost  = calcCost(bBd,    pailPrice, gallonPrice, canPrice);
-
-  function avgCostRows(bd, total) {
-    const rows = [];
-    if (p.pailSz > 0 && bd.pails > 0)
-      rows.push(`<div class="avg-cost-row"><span class="avg-cost-row-label">${bd.pails} pail${bd.pails!==1?'s':''} × ${fmt(pailPrice)}</span><span class="avg-cost-row-value">${fmt(bd.pails*pailPrice)}</span></div>`);
-    if (p.gallonSz > 0 && bd.gallons > 0)
-      rows.push(`<div class="avg-cost-row"><span class="avg-cost-row-label">${bd.gallons} gallon${bd.gallons!==1?'s':''} × ${fmt(gallonPrice)}</span><span class="avg-cost-row-value">${fmt(bd.gallons*gallonPrice)}</span></div>`);
-    if (p.canSz > 0 && bd.cans > 0)
-      rows.push(`<div class="avg-cost-row"><span class="avg-cost-row-label">${bd.cans} can${bd.cans!==1?'s':''} × ${fmt(canPrice)}</span><span class="avg-cost-row-value">${fmt(bd.cans*canPrice)}</span></div>`);
-    return `<div class="avg-cost-label">Average — total cost</div>
-      <div class="avg-cost-rows">${rows.join('')}</div>
-      <div class="avg-cost-total-row">
-        <span class="avg-cost-total-label">Total</span>
-        <span class="avg-cost-total-value">${fmt(total)}</span>
-      </div>
-      <div class="avg-cost-per-m2">${fmt(total/area)} / m²</div>`;
-  }
-
-  function smallCostBlock(bd, total, label) {
-    const perM2 = fmt(total / area);
-    return `<div class="cost-block-label">${label}</div>
-      <div class="cost-total-row"><span class="cost-total-label">Total</span><span class="cost-total-value">${fmt(total)}</span></div>
-      <div class="cost-per-m2">${perM2} / m²</div>`;
-  }
-
-  if (acEl)    acEl.innerHTML    = avgCostRows(avgBd, avgCost);
-  if (wCostEl) wCostEl.innerHTML = smallCostBlock(wBd, worstCost, 'Worst');
-  if (bCostEl) bCostEl.innerHTML = smallCostBlock(bBd, bestCost,  'Best');
 }
 
 function updateProductDropdown(id) {
@@ -722,93 +641,37 @@ function renumberRows(){
 function addRow() {
   rowCount++;
   const id = rowCount;
-  const container = document.getElementById('rows-container');
-
+  const groups = CATEGORIES.map(c => `<optgroup label="${c}">` +
+    Object.entries(PRODUCTS).filter(([n,p])=>p.category===c).map(([n])=>`<option value="${n}">${n}</option>`).join('') +
+    `</optgroup>`).join('');
   const card = document.createElement('div');
   card.className = 'row-card';
   card.id = `row-${id}`;
-
-  const catOptions = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
-
   card.innerHTML = `
-    <div class="row-top">
-      <div class="row-num" id="rownum-${id}" onclick="removeRow(${id})" title="Remove this row">
-        <span class="rn-n"></span><span class="rn-x">&times;</span>
-      </div>
-      <div class="input-cell">
-        <label>Category</label>
-        <select id="cat-${id}" onchange="updateProductDropdown(${id})">
-          <option value="">Select...</option>
-          ${catOptions}
-        </select>
-      </div>
-      <div class="input-cell">
-        <label>Product</label>
-        <select id="prod-${id}" onchange="updateRow(${id})">
-          <option value="">Select product...</option>
-        </select>
-      </div>
-      <div class="input-cell area-cell">
-        <label>Area (m²)</label>
-        <input type="number" id="area-${id}" placeholder="0" min="0" step="0.5"
-               oninput="updateRow(${id})">
-      </div>
+    <div class="row-in">
+      <div class="in-prod"><label>Product</label>
+        <select id="prod-${id}" onchange="updateRow(${id})"><option value="">Select</option>${groups}</select></div>
+      <div class="in-area"><label>Area m²</label>
+        <input type="number" inputmode="decimal" id="area-${id}" placeholder="0" min="0" step="0.5" oninput="updateRow(${id})"></div>
+      <button class="row-x" onclick="removeRow(${id})" aria-label="Remove">&times;</button>
     </div>
-    <div class="result-avg" id="avg-${id}">
-      <div class="avg-label">Average</div>
-      <div class="result-empty">Enter product and area</div>
-    </div>
-    <div class="row-results">
-      <div class="result-block worst" id="worst-${id}">
-        <div class="result-label">Worst case</div>
-        <div class="result-empty">—</div>
-      </div>
-      <div class="result-block best" id="best-${id}">
-        <div class="result-label">Best case</div>
-        <div class="result-empty">—</div>
+    <div class="row-res" id="res-${id}"></div>
+    <div class="price-box hidden" id="price-box-${id}">
+      <div class="price-note" id="price-note-${id}"></div>
+      <div class="price-inputs">
+        <div class="price-input-item" id="price-pail-wrap-${id}"><label>Pail</label>
+          <input type="number" inputmode="numeric" id="price-pail-${id}" placeholder="0" min="0" oninput="updateCost(${id})"></div>
+        <div class="price-input-item" id="price-gallon-wrap-${id}"><label>Gallon</label>
+          <input type="number" inputmode="numeric" id="price-gallon-${id}" placeholder="0" min="0" oninput="updateCost(${id})"></div>
+        <div class="price-input-item" id="price-can-wrap-${id}"><label>Can</label>
+          <input type="number" inputmode="numeric" id="price-can-${id}" placeholder="0" min="0" oninput="updateCost(${id})"></div>
       </div>
     </div>
     <label class="primer-opt" id="primer-opt-${id}">
       <input type="checkbox" id="primer-chk-${id}" onchange="togglePrimer(${id})">
-      <span>Add matching primer &mdash; same area, change the product if you are mixing systems</span>
-    </label>
-    <div class="price-section">
-      <div class="price-section-label">Price per Unit (Rp)</div>
-      <div class="price-note" id="price-note-${id}">White base list price &mdash; replace with the tinted price if the customer picks a colour.</div>
-      <div class="price-inputs">
-        <div class="price-input-item" id="price-pail-wrap-${id}">
-          <label>Pail</label>
-          <input type="number" id="price-pail-${id}" placeholder="0" min="0"
-                 oninput="updateCost(${id})">
-        </div>
-        <div class="price-input-item" id="price-gallon-wrap-${id}">
-          <label>Gallon</label>
-          <input type="number" id="price-gallon-${id}" placeholder="0" min="0"
-                 oninput="updateCost(${id})">
-        </div>
-        <div class="price-input-item" id="price-can-wrap-${id}">
-          <label>Can</label>
-          <input type="number" id="price-can-${id}" placeholder="0" min="0"
-                 oninput="updateCost(${id})">
-        </div>
-      </div>
-    </div>
-    <div class="avg-cost-block" id="avg-cost-${id}">
-      <div class="avg-cost-label">Average — total cost</div>
-      <div class="result-empty" style="font-size:12px">Enter prices above</div>
-    </div>
-    <div class="cost-results">
-      <div class="cost-block worst-cost" id="worst-cost-${id}">
-        <div class="cost-block-label">Worst</div>
-        <div class="cost-empty">—</div>
-      </div>
-      <div class="cost-block best-cost" id="best-cost-${id}">
-        <div class="cost-block-label">Best</div>
-        <div class="cost-empty">—</div>
-      </div>
-    </div>`;
-
-  container.appendChild(card);
+      <span>Add primer, same area</span>
+    </label>`;
+  document.getElementById('rows-container').appendChild(card);
   renumberRows();
 }
 
@@ -865,7 +728,7 @@ function updateTotals(){
   if(!tv) return;
   if(!rows.length){
     tv.textContent='Rp 0';
-    tsu.textContent='add a product and area';
+    tsu.textContent='Add a product and area';
     return;
   }
   const a=rows.reduce((x,r)=>x+r.cost.avg,0);
@@ -892,9 +755,6 @@ function togglePrimer(id){
 
   addRow();
   const nid=rowCount;
-  const cat=PRODUCTS[primer].category;
-  const catEl=document.getElementById(`cat-${nid}`);
-  if(catEl){ catEl.value=cat; catEl.dispatchEvent(new Event('change')) }
   const np=document.getElementById(`prod-${nid}`);
   if(np){ np.value=primer; np.dispatchEvent(new Event('change')) }
   const na=document.getElementById(`area-${nid}`);
@@ -903,7 +763,7 @@ function togglePrimer(id){
   const po=document.getElementById(`primer-opt-${nid}`);
   if(po) po.style.display='none';
   chk.disabled=true;
-  if(lab){ lab.classList.add('done'); lab.querySelector('span').textContent='Primer row added below.' }
+  if(lab){ lab.classList.add('done'); lab.querySelector('span').textContent='Primer added below' }
   document.getElementById(`row-${nid}`)?.scrollIntoView({behavior:'smooth',block:'center'});
   updateTotals();
 }
@@ -974,13 +834,12 @@ function repCopy(){
   })).catch(()=>repMsg('Export failed'));
 }
 
-// Start with two rows — most jobs are a topcoat and a primer
-addRow(); addRow();
+addRow();
 updateTotals();
 </script>
 <div class="totalbar" id="totalbar">
   <div class="tb-main">
-    <div class="tb-label">Total &mdash; all rows</div>
+    <div class="tb-label">Total</div>
     <div class="tb-value" id="tb-value">Rp 0</div>
     <div class="tb-sub" id="tb-sub">add a product and area</div>
   </div>
