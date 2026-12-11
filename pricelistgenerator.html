@@ -117,6 +117,11 @@ main { max-width: 600px; margin: 0 auto; padding: 16px 16px 60px; }
 }
 .prod-toggle.on { background: var(--text); border-color: var(--text); color: #fff; }
 
+/* ── Pack size chips ── */
+.pack-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; align-items:center; }
+.pack-chips-label { font-size:11px; color:var(--muted); margin-right:2px; }
+.pack-row.off { opacity:0.35; }
+
 /* ── Price inputs ── */
 .prod-prices {
   border: 0.5px solid var(--border);
@@ -354,7 +359,7 @@ function fmtPrice(raw, disc) {
 function addColor() {
   colorCount++;
   const id = colorCount;
-  STATE[id] = { code:null, edits:{} };
+  STATE[id] = { code:null, edits:{}, offPacks:{} };
   const container = document.getElementById('colors-container');
   const card = document.createElement('div');
   card.className = 'color-card';
@@ -504,6 +509,16 @@ function renderPriceInputs(id, cat) {
   const container = document.getElementById(`prod-prices-${id}`);
   const toggles = document.querySelectorAll(`#prod-toggles-${id} .prod-toggle`);
   let html = '';
+  const off = STATE[id].offPacks || (STATE[id].offPacks = {});
+  const sizes = [];
+  toggles.forEach((toggle, i) => {
+    if (!toggle.classList.contains('on')) return;
+    prods[i].packs.forEach(pk => { if (!sizes.includes(pk)) sizes.push(pk); });
+  });
+  if (sizes.length > 1) {
+    html += `<div class="pack-chips"><span class="pack-chips-label">Ukuran:</span>` +
+      sizes.map(pk => `<div class="prod-toggle ${off[pk] ? '' : 'on'}" onclick="togglePack(${id},'${pk}')">${pk}</div>`).join('') + `</div>`;
+  }
   toggles.forEach((toggle, i) => {
     if (!toggle.classList.contains('on')) return;
     const p = prods[i];
@@ -513,11 +528,11 @@ function renderPriceInputs(id, cat) {
       if (r.why && !note) note = r.why;
       if (r.edited) anyEdit = true;
       const cls = r.edited ? 'edited' : (r.auto ? 'auto' : '');
-      return `<div class="pack-row">
+      return `<div class="pack-row${off[pack] ? ' off' : ''}">
         <span class="pack-label">${pack}</span>
         <input type="number" class="pack-input ${cls}" id="price-${id}-${i}-${sanitize(pack)}"
                placeholder="0" min="0" step="0.01" value="${r.v}"
-               oninput="onPriceEdit(${id},'${cat}',${i},'${pack}',this)">
+               ${off[pack] ? 'disabled' : ''} oninput="onPriceEdit(${id},'${cat}',${i},'${pack}',this)">
       </div>`; }).join('');
     const showNote = STATE[id].code && note && p.db;
     let baseChip = '';
@@ -535,6 +550,11 @@ function renderPriceInputs(id, cat) {
     </div>`;
   });
   container.innerHTML = html || `<div style="font-size:12px;color:var(--muted);padding:8px 0">Select at least one product above.</div>`;
+}
+function togglePack(id, pack) {
+  const off = STATE[id].offPacks;
+  if (off[pack]) delete off[pack]; else off[pack] = true;
+  renderPriceInputs(id, getCurrentCat(id)); updatePreview(id);
 }
 function onPriceEdit(id, cat, i, pack, el) {
   STATE[id].edits[keyOf(cat, i, pack)] = el.value;
@@ -567,6 +587,7 @@ function buildPreviewText(id) {
     const p = prods[i];
     const packLines = [];
     p.packs.forEach(pack => {
+      if (STATE[id].offPacks && STATE[id].offPacks[pack]) return;
       const formatted = fmtPrice(valueFor(id, cat, i, pack).v, disc);
       if (formatted) { packLines.push(`${pack}  ${formatted}`); hasAnyPrice = true; }
     });
