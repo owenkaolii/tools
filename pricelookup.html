@@ -3,43 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Jotun Pricelist</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Daftar harga</title>
 <style>
 :root {
-  --bg: #F5F3EE; --surface: #FFFFFF; --border: #E2DDD4;
-  --border2: #C8C3B8; --text: #1A1814; --muted: #7A756C;
-  --dim: #B0AAA0; --input-bg: #FAFAF7;
+  --bg: #EFEDE3; --surface: #FFFFFF; --border: #E2DDD4;
+  --border2: #C8C3B8; --text: #1A1814; --muted: #5E5A52;
+  --dim: #8F897F; --input-bg: #FAFAF7;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
 header { background: var(--text); padding: 18px 20px 16px; }
-.header-title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 3px; }
-.header-sub { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 0.3px; }
-.home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 13px 6px 10px;margin-bottom:12px;background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.14);border-radius:8px;color:rgba(255,255,255,0.65);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.3px;text-decoration:none;transition:all 0.15s}
+.header-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+.header-sub { font-size: 12px; color: rgba(255,255,255,0.45);  }
+.home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 13px 6px 10px;margin-bottom:12px;background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.14);border-radius:4px;color:rgba(255,255,255,0.65);font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;font-size:12px;font-weight:600;text-decoration:none;transition:all 0.15s}
 .home-btn:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.3);color:#fff}
 .home-btn svg{width:13px;height:13px}
 
 .search-bar { background: var(--surface); border-bottom: 0.5px solid var(--border); padding: 12px 16px; position: sticky; top: 0; z-index: 50; }
-.search-input { width: 100%; background: var(--input-bg); border: 0.5px solid var(--border2); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 10px 14px; outline: none; border-radius: 10px; transition: border-color 0.15s; }
+.search-input { width: 100%; background: var(--input-bg); border: 0.5px solid var(--border2); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 14px; padding: 10px 14px; outline: none; border-radius: 4px; transition: border-color 0.15s; }
 .search-input:focus { border-color: var(--text); }
 .search-input::placeholder { color: var(--dim); }
 
 .cat-tabs { display: flex; overflow-x: auto; background: var(--surface); border-bottom: 0.5px solid var(--border); scrollbar-width: none; padding: 0 12px; position: sticky; top: 57px; z-index: 49; }
 .cat-tabs::-webkit-scrollbar { display: none; }
-.cat-tab { padding: 11px 14px; font-size: 12px; font-weight: 600; font-family: 'DM Sans', sans-serif; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; flex-shrink: 0; transition: all 0.12s; }
+.cat-tab { padding: 11px 14px; font-size: 12px; font-weight: 600; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; flex-shrink: 0; transition: all 0.12s; }
 .cat-tab.active { color: var(--text); border-bottom-color: var(--text); }
 
 main { max-width: 700px; margin: 0 auto; padding: 16px 16px 90px; }
 
 .product-group { margin-bottom: 20px; }
-.group-header { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; padding: 0 2px; }
+.group-header { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 12px; font-weight: 600; color: var(--muted);   margin-bottom: 8px; padding: 0 2px; }
 
-.product-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+.product-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
 .product-card-header { padding: 12px 14px; border-bottom: 0.5px solid var(--border); background: var(--input-bg); }
-.product-name { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
-.product-type { font-size: 11px; color: var(--muted); font-style: italic; }
+.product-name { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.product-type { font-size: 12px; color: var(--muted);  }
 
 .variant-row { display: flex; align-items: center; padding: 10px 14px; border-bottom: 0.5px solid var(--border); }
 .variant-row:last-child { border-bottom: none; }
@@ -47,45 +46,45 @@ main { max-width: 700px; margin: 0 auto; padding: 16px 16px 90px; }
 .variant-name { font-size: 12px; color: var(--muted); flex: 1; min-width: 80px; }
 .pack-prices { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
 .pack-item { text-align: right; min-width: 72px; }
-.pack-size { font-size: 9px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
-.pack-price { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: var(--text); }
+.pack-size { font-size: 12px; color: var(--dim);   margin-bottom: 2px; }
+.pack-price { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; font-weight: 600; color: var(--text); }
 .pack-price.empty { color: var(--dim); font-size: 12px; font-weight: 400; }
 
 .tinter-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-bottom: 0.5px solid var(--border); }
 .tinter-row:last-child { border-bottom: none; }
 .tinter-row:nth-child(even) { background: var(--input-bg); }
-.tinter-name { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; color: var(--text); }
-.tinter-price { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--text); }
-.tinter-unit { font-size: 10px; color: var(--dim); text-align: right; margin-top: 1px; }
+.tinter-name { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 13px; font-weight: 500; color: var(--text); }
+.tinter-price { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 16px; font-weight: 600; color: var(--text); }
+.tinter-unit { font-size: 12px; color: var(--dim); text-align: right; margin-top: 1px; }
 
 .empty-search { text-align: center; padding: 48px 20px; color: var(--muted); font-size: 13px; display: none; }
-.ref-note { font-size: 10px; color: var(--dim); text-align: center; padding: 16px; line-height: 1.6; }
+.ref-note { font-size: 12px; color: var(--dim); text-align: center; padding: 16px; line-height: 1.6; }
 .disc-fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
   display: flex; align-items: center; gap: 6px; padding: 11px 16px; border-radius: 24px; border: none;
-  background: var(--text); color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600;
+  background: var(--text); color: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 13px; font-weight: 600;
   box-shadow: 0 4px 14px rgba(0,0,0,0.22); cursor: pointer; }
 .disc-fab.on { background: #166534; }
 .disc-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.25); z-index: 70; display: none; }
 .disc-backdrop.open { display: block; }
 .disc-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 71; background: var(--surface);
-  border-radius: 16px 16px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); max-width: 700px; margin: 0 auto;
+  border-radius: 4px 16px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); max-width: 700px; margin: 0 auto;
   transform: translateY(105%); transition: transform 0.2s ease; box-shadow: 0 -4px 20px rgba(0,0,0,0.12); }
 .disc-sheet.open { transform: translateY(0); }
 .sheet-head { display: flex; align-items: center; margin-bottom: 12px; }
-.sheet-title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; flex: 1; }
+.sheet-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; font-weight: 600; flex: 1; }
 .sheet-close { border: none; background: none; font-size: 22px; color: var(--muted); cursor: pointer; line-height: 1; }
-.master-row { display: flex; align-items: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border2); border-radius: 10px; padding: 8px 12px; }
+.master-row { display: flex; align-items: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border2); border-radius: 4px; padding: 8px 12px; }
 .master-row label { font-size: 13px; color: var(--muted); flex: 1; font-weight: 500; }
-.master-row input { width: 70px; border: none; background: transparent; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; text-align: right; color: var(--text); }
+.master-row input { width: 70px; border: none; background: transparent; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 22px; font-weight: 600; text-align: right; color: var(--text); }
 .master-row input:focus { outline: none; }
 .master-row input::-webkit-outer-spin-button, .master-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .master-row span { font-size: 16px; color: var(--muted); }
 .chips { display: flex; gap: 6px; margin: 10px 0 4px; flex-wrap: wrap; }
-.chip { padding: 7px 13px; border-radius: 16px; border: 1px solid var(--border2); background: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; }
+.chip { padding: 7px 13px; border-radius: 4px; border: 1px solid var(--border2); background: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; }
 .chip.clear { color: #991B1B; border-color: #F0C8C8; margin-left: auto; }
-.price-was { font-size: 10.5px; color: var(--dim); text-decoration: line-through; font-family: 'Space Grotesk', sans-serif; font-weight: 400; }
+.price-was { font-size: 12px; color: var(--dim); text-decoration: line-through; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-weight: 400; }
 .pack-price.net, .tinter-price.net { color: #166534; }
-.net-flag { display: inline-block; font-size: 8.5px; font-weight: 700; color: #92400E; letter-spacing: 0.3px; margin-left: 4px; vertical-align: middle; }
+.net-flag { display: inline-block; font-size: 8.5px; font-weight: 700; color: #92400E;  margin-left: 4px; vertical-align: middle; }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1A1814">
@@ -95,8 +94,8 @@ main { max-width: 700px; margin: 0 auto; padding: 16px 16px 90px; }
 
 <header>
   <a class="home-btn" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>Tools</a>
-  <div class="header-title">Pricelist</div>
-  <div class="header-sub">Jotun Decorative · Effective 1 Dec 2026</div>
+  <div class="header-title">Daftar harga</div>
+  <div class="header-sub">Harga 1 Des 2026</div>
 </header>
 
 <div class="search-bar">
