@@ -408,6 +408,11 @@ main { padding-bottom: 130px !important; }
 .ans-range, .ans-sub { font-size:13px; color:var(--muted); margin-top:6px; padding-top:6px; border-top:1px solid var(--border); }
 .ans-links { display:flex; gap:18px; margin-top:8px; font-size:14px; }
 .ans-links a { text-decoration:underline; cursor:pointer; color:var(--text); }
+.det { margin-top:8px; }
+.det-row { display:flex; justify-content:space-between; align-items:baseline; padding:7px 0; border-top:1px solid var(--border); }
+.det-k { font-size:14px; font-weight:600; }
+.det-p { font-size:13px; color:var(--muted); }
+.det-rp { font-size:16px; font-weight:600; }
 .seg { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
 .seg button { font:inherit; font-size:14px; padding:8px 0; border:1px solid var(--border2); background:#fff; color:var(--text); border-radius:4px; cursor:pointer; }
 .seg button.on { background:var(--text); color:#fff; border-color:var(--text); }
@@ -550,22 +555,20 @@ function renderRow(id){
   card.classList.toggle('filled', !!f);
   if (!f) { res.innerHTML=''; return; }
   const open = !!OPEN[id];
-  const k = open ? (MODE[id]||'avg') : 'avg';
   const priced = f.cost.avg > 0;
-  let html = '';
+  let html = `<div class="ans-packs">${packText(f.bd.avg)}</div>
+    <div class="ans-line"><span class="ans-l">Average · ${f.L.avg.toFixed(1)} L</span>
+    <span class="ans-rp">${priced ? rp(f.cost.avg) : '—'}</span></div>`;
   if (open) {
-    html += `<div class="seg">${['best','avg','worst'].map(m=>
-      `<button class="${m===k?'on':''}" onclick="setMode(${id},'${m}')">${MODE_NAME[m]}</button>`).join('')}</div>`;
-  }
-  html += `<div class="ans-packs">${packText(f.bd[k])}</div>
-    <div class="ans-line"><span class="ans-l">${f.L[k].toFixed(1)} L</span>
-    <span class="ans-rp">${priced ? rp(f.cost[k]) : '—'}</span></div>`;
-  if (open) {
+    const line = (k,label) => `<div class="det-row"><div><div class="det-k">${label}</div>
+      <div class="det-p">${packText(f.bd[k])} · ${f.L[k].toFixed(1)} L</div></div>
+      <div class="det-rp">${priced ? rp(f.cost[k]) : '—'}</div></div>`;
     const pr=[];
     if (f.p.pailSz>0) pr.push('Pail '+rp(f.pr.pail));
     if (f.p.gallonSz>0) pr.push('Gallon '+rp(f.pr.gallon));
     if (f.p.canSz>0) pr.push('Can '+rp(f.pr.can));
-    html += `<div class="ans-sub">${pr.join(' · ')}</div>`;
+    html += `<div class="det">${line('worst','Worst')}${line('best','Best')}
+      <div class="ans-sub">${pr.join(' · ')}</div></div>`;
   } else {
     html += `<div class="ans-range">Range ${f.L.best.toFixed(1)}–${f.L.worst.toFixed(1)} L`
       + (priced ? ` · ${rp(f.cost.best)}–${rp(f.cost.worst)}` : '') + `</div>`;
