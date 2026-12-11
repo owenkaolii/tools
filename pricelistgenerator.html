@@ -135,7 +135,7 @@ main { max-width: 600px; margin: 0 auto; padding: 16px 16px 60px; }
   font-size: 16px; font-weight: 600; color: var(--text);
 }
 .prod-prices-tagline {
-  font-size: 13px; color: var(--muted); text-align: right;
+  font-size: 13px; color: var(--muted); text-align: right; line-height: 1.35; flex-shrink: 0; max-width: 55%;
 }
 .prod-prices-body { padding: 0; }
 .pack-row {
@@ -531,7 +531,7 @@ function renderPriceInputs(id, cat) {
       <div class="prod-prices-header">
         <span class="prod-prices-name">${p.name}${anyEdit ? '<span class="edit-mark">● diubah</span>' : ''}</span>
         ${anyEdit ? `<button class="reset-btn" onclick="resetProd(${id},'${cat}',${i})">reset</button>` :
-          (p.tagline ? `<span class="prod-prices-tagline">${p.tagline}</span>` : '')}
+          (p.tagline ? `<span class="prod-prices-tagline">${p.tagline.replace(' (', '<br>(')}</span>` : '')}
       </div>
       <div class="prod-prices-body">${baseChip}${showNote ? `<div class="na-note">${note}</div>` : ''}${packInputs}</div>
     </div>`;
