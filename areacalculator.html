@@ -413,6 +413,8 @@ main { padding-bottom: 130px !important; }
 .det-k { font-size:14px; font-weight:600; }
 .det-p { font-size:13px; color:var(--muted); }
 .det-rp { font-size:16px; font-weight:600; }
+.det-worst .det-k, .det-worst .det-rp { color:#A32D2D; }
+.det-best .det-k, .det-best .det-rp { color:#2F6A12; }
 .seg { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
 .seg button { font:inherit; font-size:14px; padding:8px 0; border:1px solid var(--border2); background:#fff; color:var(--text); border-radius:4px; cursor:pointer; }
 .seg button.on { background:var(--text); color:#fff; border-color:var(--text); }
@@ -560,7 +562,7 @@ function renderRow(id){
     <div class="ans-line"><span class="ans-l">Average · ${f.L.avg.toFixed(1)} L</span>
     <span class="ans-rp">${priced ? rp(f.cost.avg) : '—'}</span></div>`;
   if (open) {
-    const line = (k,label) => `<div class="det-row"><div><div class="det-k">${label}</div>
+    const line = (k,label) => `<div class="det-row det-${k}"><div><div class="det-k">${label}</div>
       <div class="det-p">${packText(f.bd[k])} · ${f.L[k].toFixed(1)} L</div></div>
       <div class="det-rp">${priced ? rp(f.cost[k]) : '—'}</div></div>`;
     const pr=[];
