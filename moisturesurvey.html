@@ -461,6 +461,7 @@ body{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif
       <button class="btn btn-ghost btn-sm" onclick="closeSync()" style="flex:1">Cancel</button>
       <button class="btn btn-primary btn-sm" id="sync-go" onclick="doSignIn()" style="flex:1">Sign in</button>
     </div>
+    <div style="margin-top:12px;text-align:center"><a onclick="doForgot()" style="font-size:13px;text-decoration:underline;cursor:pointer">Forgot password</a></div>
   </div>
 </div>
 
@@ -664,6 +665,27 @@ async function doSignIn(){
   }
   document.getElementById("sync-go").disabled=false;
 }
+async function doForgot(){
+  var c=sbClient();
+  if(!c){syncMsg("Can't reach the sync service. Check your connection and reload.","err");return}
+  var email=document.getElementById("sync-email").value.trim();
+  if(!email){syncMsg("Enter your email first, then tap Forgot password.","err");return}
+  syncMsg("Sending reset email\u2026");
+  try{
+    var r=await c.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+    if(r.error)throw r.error;
+    syncMsg("Check your email and open the reset link on this device.","ok");
+  }catch(err){ syncMsg(err.message||"Could not send the reset email.","err"); }
+}
+async function setNewPassword(){
+  var c=sbClient(); if(!c)return;
+  var p=prompt("Enter a new password (at least 6 characters):");
+  if(!p)return;
+  var r=await c.auth.updateUser({password:p});
+  if(r.error){alert("Could not change the password: "+r.error.message);return}
+  alert("Password changed. You are signed in.");
+  var s=await c.auth.getSession(); if(s.data&&s.data.session){SESSION=s.data.session;await firstSync();}
+}
 async function doSignOut(){
   if(!confirm("Sign out? Your surveys stay on this device."))return;
   var c=sbClient();if(c)await c.auth.signOut();
@@ -773,6 +795,7 @@ function queuePush(){
 async function initSync(){
   var c=sbClient();
   if(!c){syncUI("","Sync unavailable offline");return}
+  c.auth.onAuthStateChange(function(ev){ if(ev==="PASSWORD_RECOVERY") setTimeout(setNewPassword,300); });
   try{
     var r=await c.auth.getSession();
     if(r.data&&r.data.session){SESSION=r.data.session;await firstSync();}
