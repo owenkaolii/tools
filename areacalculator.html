@@ -466,32 +466,32 @@ main { padding-bottom: 130px !important; }
 
 <script>
 const PRODUCTS = {
-  "Jotashield Infinity":        { category: "Exterior", minCov: 9.5,  maxCov: 12.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 3490200, gallonPr: 485300, canPr: 0},
-  "Jotashield Ultra Clean":     { category: "Exterior", minCov: 9.5,  maxCov: 12.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 3114000, gallonPr: 414750, canPr: 0},
-  "Jotashield Antifade":        { category: "Exterior", minCov: 9.8,  maxCov: 13.0, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2952100, gallonPr: 393200, canPr: 0},
-  "Jotashield Flex":            { category: "Exterior", minCov: 5.0,  maxCov: 7.5,  pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 3081300, gallonPr: 412900, canPr: 0},
-  "Tough Shield Max":           { category: "Exterior", minCov: 9.3,  maxCov: 12.3, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 1788200, gallonPr: 358100, canPr: 0},
-  "Tough Shield Matt":          { category: "Exterior", minCov: 9.3,  maxCov: 12.3, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 1149100, gallonPr: 251200, canPr: 0},
-  "Waterguard":                 { category: "Exterior", minCov: 5.5,  maxCov: 7.5,  pailSz: 15.0, gallonSz: 3.5, canSz: 0.9 , pailPr: 1427600, gallonPr: 339050, canPr: 97000},
-  "Jotaroof":                   { category: "Exterior", minCov: 9.8,  maxCov: 13.0, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 1843400, gallonPr: 242700, canPr: 0},
-  "Majestic Pure Color":        { category: "Interior", minCov: 10.5, maxCov: 14.0, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2814000, gallonPr: 385350, canPr: 0},
-  "Majestic Sense":             { category: "Interior", minCov: 5.9,  maxCov: 8.2,  pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2583000, gallonPr: 353100, canPr: 0},
-  "Majestic True Beauty Sheen": { category: "Interior", minCov: 9.0,  maxCov: 12.0, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2317900, gallonPr: 334500, canPr: 0},
-  "Majestic True Beauty Matt":  { category: "Interior", minCov: 9.0,  maxCov: 12.0, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2047000, gallonPr: 279400, canPr: 0},
-  "Essence Cover Plus":         { category: "Interior", minCov: 8.7,  maxCov: 11.6, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 1346800, gallonPr: 301000, canPr: 0},
-  "Essence Easy Wipe":          { category: "Interior", minCov: 9.3,  maxCov: 11.3, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 1087900, gallonPr: 230300, canPr: 0},
-  "Jotaplast":                  { category: "Interior", minCov: 9.0,  maxCov: 12.0, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 811000, gallonPr: 175800, canPr: 0},
-  "Cito Primer":                { category: "Primer",   minCov: 6.3,  maxCov: 8.3,  pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2153700, gallonPr: 270700, canPr: 0},
-  "Ultra Primer":               { category: "Primer",   minCov: 8.0,  maxCov: 10.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 1778800, gallonPr: 230500, canPr: 0},
-  "Jotashield Primer":          { category: "Primer",   minCov: 8.0,  maxCov: 10.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 1321900, gallonPr: 170600, canPr: 0},
-  "Majestic Primer":            { category: "Primer",   minCov: 8.0,  maxCov: 10.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 1214000, gallonPr: 160200, canPr: 0},
-  "Tough Shield Primer":        { category: "Primer",   minCov: 8.8,  maxCov: 11.6, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 965200, gallonPr: 203300, canPr: 0},
-  "Essence Easy Primer":        { category: "Primer",   minCov: 8.8,  maxCov: 11.6, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 916900, gallonPr: 193100, canPr: 0},
-  "Jotaplast Primer":           { category: "Primer",   minCov: 9.0,  maxCov: 12.0, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 614900, gallonPr: 136300, canPr: 0},
-  "Gardex Primer":              { category: "Primer",   minCov: 10.0, maxCov: 17.0, pailSz: 0,    gallonSz: 5.0, canSz: 1.0 , pailPr: 0, gallonPr: 482000, canPr: 90200},
-  "Gardex Premium Gloss":       { category: "W&M",      minCov: 12.0, maxCov: 16.0, pailSz: 0,    gallonSz: 5.0, canSz: 0.9 , pailPr: 0, gallonPr: 611200, canPr: 121600},
-  "Majestic Supreme Finish":    { category: "W&M",      minCov: 9.5,  maxCov: 12.7, pailSz: 0,    gallonSz: 5.0, canSz: 0.9 , pailPr: 0, gallonPr: 775550, canPr: 155500},
-  "Majestic Primer W&M":        { category: "W&M Primer", minCov: 7.8, maxCov: 13.0, pailSz: 0,   gallonSz: 5.0, canSz: 0.9 , pailPr: 0, gallonPr: 429200, canPr: 94700}
+  "Jotashield Infinity":        { category: "Exterior", minCov: 9.5,  maxCov: 12.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 3884600, gallonPr: 550300, canPr: 0},
+  "Jotashield Ultra Clean":     { category: "Exterior", minCov: 9.5,  maxCov: 12.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 3465800, gallonPr: 470300, canPr: 0},
+  "Jotashield Antifade":        { category: "Exterior", minCov: 9.8,  maxCov: 13.0, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 3347700, gallonPr: 454100, canPr: 0},
+  "Jotashield Flex":            { category: "Exterior", minCov: 5.0,  maxCov: 7.5,  pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 3429500, gallonPr: 468200, canPr: 0},
+  "Tough Shield Max":           { category: "Exterior", minCov: 9.3,  maxCov: 12.3, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 1971500, gallonPr: 394800, canPr: 0},
+  "Tough Shield Matt":          { category: "Exterior", minCov: 9.3,  maxCov: 12.3, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 1266900, gallonPr: 277500, canPr: 0},
+  "Waterguard":                 { category: "Exterior", minCov: 5.5,  maxCov: 7.5,  pailSz: 15.0, gallonSz: 3.5, canSz: 1.0 , pailPr: 1573950, gallonPr: 373800, canPr: 106900},
+  "Jotaroof":                   { category: "Exterior", minCov: 9.8,  maxCov: 13.0, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2090400, gallonPr: 275200, canPr: 0},
+  "Majestic Pure Color":        { category: "Interior", minCov: 10.5, maxCov: 14.0, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 3131900, gallonPr: 437000, canPr: 0},
+  "Majestic Sense":             { category: "Interior", minCov: 5.9,  maxCov: 8.2,  pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2874900, gallonPr: 400400, canPr: 0},
+  "Majestic True Beauty Sheen": { category: "Interior", minCov: 9.0,  maxCov: 12.0, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2530700, gallonPr: 372100, canPr: 0},
+  "Majestic True Beauty Matt":  { category: "Interior", minCov: 9.0,  maxCov: 12.0, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2530700, gallonPr: 372100, canPr: 0},
+  "Essence Cover Plus":         { category: "Interior", minCov: 8.7,  maxCov: 11.6, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 1499000, gallonPr: 341400, canPr: 0},
+  "Essence Easy Wipe":          { category: "Interior", minCov: 9.3,  maxCov: 11.3, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 1199400, gallonPr: 258700, canPr: 0},
+  "Jotaplast":                  { category: "Interior", minCov: 9.0,  maxCov: 12.0, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 902700, gallonPr: 199400, canPr: 0},
+  "Cito Primer":                { category: "Primer",   minCov: 6.3,  maxCov: 8.3,  pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 2487600, gallonPr: 318400, canPr: 0},
+  "Ultra Primer":               { category: "Primer",   minCov: 8.0,  maxCov: 10.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 1979800, gallonPr: 261300, canPr: 0},
+  "Jotashield Primer":          { category: "Primer",   minCov: 8.0,  maxCov: 10.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 1471300, gallonPr: 193500, canPr: 0},
+  "Majestic Primer":            { category: "Primer",   minCov: 8.0,  maxCov: 10.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 1351100, gallonPr: 181650, canPr: 0},
+  "Tough Shield Primer":        { category: "Primer",   minCov: 8.8,  maxCov: 11.6, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 1064200, gallonPr: 228400, canPr: 0},
+  "Essence Easy Primer":        { category: "Primer",   minCov: 8.8,  maxCov: 11.6, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 1010800, gallonPr: 216900, canPr: 0},
+  "Jotaplast Primer":           { category: "Primer",   minCov: 9.0,  maxCov: 12.0, pailSz: 18.0, gallonSz: 3.5, canSz: 0 , pailPr: 677900, gallonPr: 153100, canPr: 0},
+  "Gardex Primer":              { category: "Primer",   minCov: 10.0, maxCov: 17.0, pailSz: 0,    gallonSz: 5.0, canSz: 1.0 , pailPr: 0, gallonPr: 556700, canPr: 104200},
+  "Gardex Premium Gloss":       { category: "W&M",      minCov: 12.0, maxCov: 16.0, pailSz: 0,    gallonSz: 5.0, canSz: 0.9 , pailPr: 0, gallonPr: 705900, canPr: 140500},
+  "Majestic Supreme Finish":    { category: "W&M",      minCov: 9.5,  maxCov: 12.7, pailSz: 0,    gallonSz: 5.0, canSz: 0.9 , pailPr: 0, gallonPr: 879500, canPr: 176300},
+  "Majestic Primer W&M":        { category: "W&M Primer", minCov: 7.8, maxCov: 13.0, pailSz: 0,   gallonSz: 5.0, canSz: 1.0 , pailPr: 0, gallonPr: 486700, canPr: 107400}
 };
 const CATEGORIES = ["Exterior", "Interior", "Primer", "W&M", "W&M Primer"];
 
@@ -505,22 +505,32 @@ function calcLiters(area, coverage, coats) {
   return Math.ceil((area / coverage * coats) * 10) / 10;
 }
 
-function breakdown(liters, p) {
-  let pails = 0, gallons = 0, cans = 0;
-  let rem = liters;
-
-  if (p.pailSz > 0) {
-    pails = Math.floor(rem / p.pailSz);
-    rem = rem - pails * p.pailSz;
+/* Cheapest set of packs that covers the litres needed.
+   Tries every pail count, then fills the rest with gallons and cans,
+   and keeps the cheapest. Without prices it falls back to the least
+   paint left over. e.g. 18 L of Infinity: 1 pail beats 8 gallons. */
+function breakdown(liters, p, pr) {
+  const P=p.pailSz||0, G=p.gallonSz||0, C=p.canSz||0;
+  const pp=(pr&&pr.pail)||0, gp=(pr&&pr.gallon)||0, cp=(pr&&pr.can)||0;
+  const priced = pp>0 || gp>0 || cp>0;
+  const need = liters - 1e-9;
+  const maxP = P>0 ? Math.ceil(liters/P) : 0;
+  let best=null;
+  for (let a=0; a<=maxP; a++) {
+    let rem = need - a*P;
+    const maxG = G>0 ? Math.max(0, Math.ceil(rem/G)) : 0;
+    for (let b=0; b<=maxG; b++) {
+      let r2 = rem - b*G, c=0;
+      if (r2 > 0) { if (C>0) c=Math.ceil(r2/C); else continue; }
+      const vol = a*P + b*G + c*C;
+      if (vol < need) continue;
+      const cost = a*pp + b*gp + c*cp;
+      const key = priced ? [cost, vol, a+b+c] : [vol, a+b+c, 0];
+      if (!best || key[0]<best.k[0]-1e-6 || (Math.abs(key[0]-best.k[0])<1e-6 && (key[1]<best.k[1]-1e-6 || (Math.abs(key[1]-best.k[1])<1e-6 && key[2]<best.k[2]))))
+        best={k:key, pails:a, gallons:b, cans:c};
+    }
   }
-  if (p.gallonSz > 0 && rem > 0) {
-    gallons = Math.ceil(rem / p.gallonSz);
-    rem = rem - gallons * p.gallonSz;
-  }
-  if (p.canSz > 0 && rem > 0) {
-    cans = Math.ceil(rem / p.canSz);
-  }
-  return { pails, gallons, cans };
+  return best ? {pails:best.pails, gallons:best.gallons, cans:best.cans} : {pails:0,gallons:0,cans:0};
 }
 
 function fmt(n) {
@@ -707,12 +717,12 @@ function rowFigures(id){
   const coats=getCoats(p);
   const avgCov=(p.minCov+p.maxCov)/2;
   const L={avg:calcLiters(area,avgCov,coats), worst:calcLiters(area,p.minCov,coats), best:calcLiters(area,p.maxCov,coats)};
-  const bd={avg:breakdown(L.avg,p), worst:breakdown(L.worst,p), best:breakdown(L.best,p)};
   const pr={
     pail:parseFloat(document.getElementById(`price-pail-${id}`)?.value)||0,
     gallon:parseFloat(document.getElementById(`price-gallon-${id}`)?.value)||0,
     can:parseFloat(document.getElementById(`price-can-${id}`)?.value)||0
   };
+  const bd={avg:breakdown(L.avg,p,pr), worst:breakdown(L.worst,p,pr), best:breakdown(L.best,p,pr)};
   const cost=k=>bd[k].pails*pr.pail + bd[k].gallons*pr.gallon + bd[k].cans*pr.can;
   return {id,name,area,p,coats,L,bd,pr,
           cost:{avg:cost('avg'),worst:cost('worst'),best:cost('best')}};
