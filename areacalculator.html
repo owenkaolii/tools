@@ -405,6 +405,7 @@ main { padding-bottom: 130px !important; }
 .ans-line { display:flex; justify-content:space-between; align-items:baseline; }
 .ans-l { font-size:14px; color:var(--muted); }
 .ans-rp { font-size:20px; font-weight:600; }
+.ans-m2 { text-align:right; font-size:15px; font-weight:600; color:var(--text); margin-top:1px; }
 .ans-range, .ans-sub { font-size:13px; color:var(--muted); margin-top:6px; padding-top:6px; border-top:1px solid var(--border); }
 .ans-links { display:flex; gap:18px; margin-top:8px; font-size:14px; }
 .ans-links a { text-decoration:underline; cursor:pointer; color:var(--text); }
@@ -577,11 +578,13 @@ function renderRow(id){
   const priced = f.cost.avg > 0;
   let html = `<div class="ans-packs">${packText(f.bd.avg)}</div>
     <div class="ans-line"><span class="ans-l">Average · ${f.L.avg.toFixed(1)} L</span>
-    <span class="ans-rp">${priced ? rp(f.cost.avg) : '—'}</span></div>`;
+    <span class="ans-rp">${priced ? rp(f.cost.avg) : '—'}</span></div>
+    ${priced ? `<div class="ans-m2">${rp(f.cost.avg/f.area)} / m²</div>` : ''}`;
   if (open) {
     const line = (k,label) => `<div class="det-row det-${k}"><div><div class="det-k">${label}</div>
       <div class="det-p">${packText(f.bd[k])} · ${f.L[k].toFixed(1)} L</div></div>
-      <div class="det-rp">${priced ? rp(f.cost[k]) : '—'}</div></div>`;
+      <div style="text-align:right"><div class="det-rp">${priced ? rp(f.cost[k]) : '—'}</div>
+      ${priced ? `<div class="det-p">${rp(f.cost[k]/f.area)} / m²</div>` : ''}</div></div>`;
     const pr=[];
     if (f.p.pailSz>0) pr.push('Pail '+rp(f.pr.pail));
     if (f.p.gallonSz>0) pr.push('Gallon '+rp(f.pr.gallon));
@@ -718,7 +721,7 @@ function addRow() {
     </div>
     <div class="row-col" id="colwrap-${id}">
       <div class="in-col"><label>Colour</label>
-        <input type="text" id="col-${id}" placeholder="4226" autocapitalize="characters" autocomplete="off" oninput="updateRow(${id})"></div>
+        <input type="text" id="col-${id}" placeholder="Code" autocapitalize="characters" autocomplete="off" oninput="updateRow(${id})"></div>
       <div class="colnote" id="colnote-${id}">White</div>
     </div>
     <div class="row-res" id="res-${id}"></div>
@@ -804,7 +807,7 @@ function updateTotals(){
   const area=rows.reduce((x,r)=>x+r.area,0);
   const lit=rows.reduce((x,r)=>x+r.L.avg,0);
   tv.textContent=rp(a);
-  tsu.innerHTML = `${rows.length} product${rows.length>1?'s':''} &middot; <b>${area.toLocaleString('id-ID')} m&sup2;</b> &middot; ${lit.toFixed(1)} L`
+  tsu.innerHTML = (a>0 ? `<b>${rp(a/area)} / m&sup2;</b> &middot; ` : '') + `${rows.length} product${rows.length>1?'s':''} &middot; ${area.toLocaleString('id-ID')} m&sup2; &middot; ${lit.toFixed(1)} L`
     + (a>0 ? ` &middot; range ${rp(b)}&ndash;${rp(w)}` : '');
 }
 
