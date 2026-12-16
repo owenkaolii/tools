@@ -1,9 +1,9 @@
 // Offline support for Jotun Tools. Bump VERSION to force a full refresh of the cache.
-const VERSION = 'v22-2026-12-16';
+const VERSION = 'v23-2026-12-16';
 const CACHE = 'jotun-tools-' + VERSION;
 const PAGES = ['./', './index.html', './pricelookup.html', './pricelistgenerator.html', './pricelistlookup.html',
   './areacalculator.html', './moisturesurvey.html', './notesaver.html', './backup.html',
-  './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+  './colourdb.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(PAGES.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));

@@ -423,6 +423,12 @@ main { padding-bottom: 130px !important; }
 .price-note { font-size:12px; color:var(--muted); margin-bottom:6px; }
 .primer-opt { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:13px; color:var(--muted); background:none !important; border:none !important; padding:0 !important; }
 .add-row-btn { border-radius:4px; }
+
+.row-col { display:grid; grid-template-columns: 88px 1fr; gap:10px; align-items:end; margin-top:8px; }
+.in-col label { display:block; font-size:12px; color:var(--muted); margin-bottom:2px; }
+.in-col input { width:100%; font:inherit; font-size:16px; color:var(--text); background:transparent; border:none; border-bottom:1px solid var(--border2); border-radius:0; padding:5px 0; outline:none; text-transform:uppercase; }
+.colnote { font-size:14px; color:var(--muted); padding-bottom:6px; }
+.colnote.warn { color:#A32D2D; }
 </style>
 <script>/* html2canvas 1.4.1 (MIT) — bundled for offline use */
 /*!
@@ -464,6 +470,7 @@ main { padding-bottom: 130px !important; }
 
   </main>
 
+<script src="colourdb.js"></script>
 <script>
 const PRODUCTS = {
   "Jotashield Infinity":        { category: "Exterior", minCov: 9.5,  maxCov: 12.7, pailSz: 20.0, gallonSz: 2.5, canSz: 0 , pailPr: 3884600, gallonPr: 550300, canPr: 0},
@@ -593,39 +600,78 @@ function toggleDetail(id){ OPEN[id]=!OPEN[id]; MODE[id]='avg'; renderRow(id); }
 function setMode(id,m){ MODE[id]=m; renderRow(id); }
 function togglePrice(id){ document.getElementById(`price-box-${id}`).classList.toggle('hidden'); }
 
-/* Remember which product a row's prices belong to, so we only refill when the
-   product actually changes — never overwriting a price you have just typed. */
-const ROW_PRODUCT = {};
-function fillWhitePrices(id, p, prodName) {
-  if (ROW_PRODUCT[id] === prodName) return;
-  ROW_PRODUCT[id] = prodName;
-  const set = (which, val) => {
-    const el = document.getElementById(`price-${which}-${id}`);
-    if (el) el.value = val > 0 ? val : '';
-  };
-  set('pail', p.pailPr || 0); set('gallon', p.gallonPr || 0); set('can', p.canPr || 0);
-  const note = document.getElementById(`price-note-${id}`);
-  if (note) {
-    const isPrimer = p.category === 'Primer' || p.category === 'W&M Primer';
-    note.textContent = isPrimer ? 'List price. Primer is not tinted.' : 'White base list price. Change it if the customer picks a colour.';
-  }
+/* ── colour prices (shared colour database, same engine as Pricelist Generator) ── */
+const CDB = {
+  "Jotashield Infinity":{db:"JOTASHIELD INFINITY",area:"ext"}, "Jotashield Ultra Clean":{db:"JOTASHIELD ULTRA CLEAN",area:"ext"},
+  "Jotashield Antifade":{db:"JOTASHIELD ANTIFADE COLOURS",area:"ext"}, "Jotashield Flex":{db:"JOTASHIELD FLEX",area:"ext",noBase:["Bright Yellow","Golden Yellow"]},
+  "Tough Shield Max":{db:"TOUGH SHIELD MAX",area:"ext"}, "Tough Shield Matt":{db:"TOUGH SHIELD",area:"ext"},
+  "Waterguard":{db:"WATERGUARD",area:"ext"}, "Jotaroof":{db:"JOTAROOF HR",area:"ext"},
+  "Majestic Pure Color":{db:"MAJESTIC PURE COLOR",area:"int"}, "Majestic Sense":{db:"MAJESTIC SENSE",area:"int"},
+  "Majestic True Beauty Sheen":{db:"MAJESTIC TRUE BEAUTY SHEEN",area:"int"}, "Majestic True Beauty Matt":{db:"MAJESTIC TRUE BEAUTY MATT",area:"int"},
+  "Essence Cover Plus":{db:"ESSENCE COVERPLUS SHEEN",area:"int"}, "Essence Easy Wipe":{db:"ESSENCE EASY WIPE",area:"int"},
+  "Jotaplast":{db:"JOTAPLAST",area:"int"},
+  "Gardex Premium Gloss":{db:"GARDEX PREMIUM GLOSS/SEMI GLOSS",area:"int"}, "Majestic Supreme Finish":{db:"MAJESTIC SUPREME W&M GLOSS",area:"int"}
+};
+const CF = 0.0030802080035209657/10;
+const GRANK = { G1Y:0, G1a:1, G1b:1, G1:2 };
+function cRecipe(code, m){
+  if (typeof DB==='undefined') return null;
+  const rows=(DB.fm[code]||[]).filter(r=>r[1]===m.area && (DB.gp[r[0]]||[]).includes(m.db));
+  rows.sort((a,b)=>(GRANK[a[0]]??3)-(GRANK[b[0]]??3));
+  return rows[0]||null;
+}
+function cBase(db, base, L){ return DB.bp[`${db}|${base}|${L}`] || (L===1 ? DB.bp[`${db}|${base}|0.9`] : null); }
+/* tinted price for one pack size, or null */
+function cPrice(code, name, L){
+  const m=CDB[name]; if(!m||!L) return null;
+  const r=cRecipe(code,m); if(!r) return null;
+  const base=r[2]; if(m.noBase && m.noBase.includes(base)) return null;
+  const bp=cBase(m.db,base,L); if(!bp) return null;
+  let c=0; for(const k in r[3]) c+=r[3][k]*CF*L*DB.col[k];
+  return Math.round(bp + Math.round(c*100)/100);
+}
+function colourInfo(id){
+  const el=document.getElementById(`col-${id}`); const code=el?el.value.trim().toUpperCase():'';
+  if(!code || typeof DB==='undefined') return {code:'',name:''};
+  return {code, name:(DB.names&&DB.names[code])||''};
 }
 
-function updateProductDropdown(id) {
-  const catEl  = document.getElementById(`cat-${id}`);
-  const prodEl = document.getElementById(`prod-${id}`);
-  const cat    = catEl.value;
-
-  prodEl.innerHTML = `<option value="">Select product...</option>`;
-  Object.entries(PRODUCTS).forEach(([name, p]) => {
-    if (p.category === cat) {
-      const opt = document.createElement('option');
-      opt.value = name;
-      opt.textContent = name;
-      prodEl.appendChild(opt);
+/* Fill the row's prices: tinted price when a colour is given and offered,
+   otherwise the white list price. Only refills when product or colour changes,
+   so a price you typed is never overwritten. */
+const ROW_PRODUCT = {};
+function fillWhitePrices(id, p, prodName) {
+  const ci=colourInfo(id);
+  const key=prodName+'|'+ci.code;
+  if (ROW_PRODUCT[id] === key) return;
+  ROW_PRODUCT[id] = key;
+  const isPrimer = p.category === 'Primer' || p.category === 'W&M Primer';
+  let tinted=0, missing=false, base='';
+  const set = (which, sz, white) => {
+    const el = document.getElementById(`price-${which}-${id}`); if(!el) return;
+    let v = white;
+    if (ci.code && !isPrimer && sz>0) {
+      const t=cPrice(ci.code, prodName, sz);
+      if (t) { v=t; tinted++; } else missing=true;
     }
-  });
-  updateRow(id);
+    el.value = v > 0 ? v : '';
+  };
+  set('pail', p.pailSz, p.pailPr||0); set('gallon', p.gallonSz, p.gallonPr||0); set('can', p.canSz, p.canPr||0);
+  if (ci.code && !isPrimer) { const r=CDB[prodName]&&cRecipe(ci.code,CDB[prodName]); base=r?r[2]:''; }
+  const note=document.getElementById(`price-note-${id}`);
+  const cn=document.getElementById(`colnote-${id}`);
+  let msg='';
+  if (isPrimer) msg='List price. Primer is not tinted.';
+  else if (!ci.code) msg='White list price. Add a colour code for the tinted price.';
+  else if (!DB.names[ci.code]) msg='Colour not in the database. White list price used.';
+  else if (!tinted) msg='This colour is not offered in this product. White list price used.';
+  else msg=missing?'Tinted price; some sizes not offered.':'Tinted price for this colour.';
+  if (note) note.textContent=msg;
+  if (cn) {
+    cn.className='colnote'+(ci.code && !tinted && !isPrimer ? ' warn':'');
+    cn.textContent = isPrimer ? '' : (!ci.code ? 'White' : (DB.names[ci.code] ? DB.names[ci.code] + (base?` · Base ${base}`:'') + (tinted?'':' · not offered') : 'Not in database'));
+  }
+  const cw=document.getElementById(`colwrap-${id}`); if(cw) cw.style.display = isPrimer ? 'none' : '';
 }
 
 /* Remove a row, then renumber what is left so the sheet always reads 1,2,3.
@@ -669,6 +715,11 @@ function addRow() {
       <div class="in-area"><label>Area m²</label>
         <input type="number" inputmode="decimal" id="area-${id}" placeholder="0" min="0" step="0.5" oninput="updateRow(${id})"></div>
       <button class="row-x" onclick="removeRow(${id})" aria-label="Remove">&times;</button>
+    </div>
+    <div class="row-col" id="colwrap-${id}">
+      <div class="in-col"><label>Colour</label>
+        <input type="text" id="col-${id}" placeholder="4226" autocapitalize="characters" autocomplete="off" oninput="updateRow(${id})"></div>
+      <div class="colnote" id="colnote-${id}">White</div>
     </div>
     <div class="row-res" id="res-${id}"></div>
     <div class="price-box hidden" id="price-box-${id}">
@@ -724,7 +775,8 @@ function rowFigures(id){
   };
   const bd={avg:breakdown(L.avg,p,pr), worst:breakdown(L.worst,p,pr), best:breakdown(L.best,p,pr)};
   const cost=k=>bd[k].pails*pr.pail + bd[k].gallons*pr.gallon + bd[k].cans*pr.can;
-  return {id,name,area,p,coats,L,bd,pr,
+  const ci=colourInfo(id);
+  return {id,name,area,p,coats,L,bd,pr,colour:(ci.code?(ci.code+(ci.name?' '+ci.name:'')):''),
           cost:{avg:cost('avg'),worst:cost('worst'),best:cost('best')}};
 }
 function allRows(){
@@ -804,7 +856,7 @@ function buildReport(){
     const bd=r.bd.avg;
     const packs=[bd.pails?`${bd.pails} pail`:'', bd.gallons?`${bd.gallons} gallon`:'', bd.cans?`${bd.cans} can`:'']
       .filter(Boolean).join('<br>') || '&mdash;';
-    h+=`<tr><td class="c">${n}</td><td>${r.name}</td><td class="c">${r.area.toLocaleString('id-ID')}</td>
+    h+=`<tr><td class="c">${n}</td><td>${r.name}${r.colour?`<div class="rep-range">${r.colour}</div>`:''}</td><td class="c">${r.area.toLocaleString('id-ID')}</td>
       <td class="c">${r.coats}</td>
       <td class="r">${r.L.avg.toFixed(1)}<div class="rep-range">${r.L.best.toFixed(1)}&ndash;${r.L.worst.toFixed(1)}</div></td>
       <td class="c">${packs}</td>
@@ -817,7 +869,7 @@ function buildReport(){
     Quantities from Jotun technical data sheets. Litres shown are the average of the
     coverage range; the smaller figures are the best and worst case for the same area.
     ${tc?`Estimated range ${rp(tb)} &ndash; ${rp(tw)}.`:''}
-    Prices are for white base unless a tinted price was entered. Estimate only &mdash; actual
+    Prices are white list prices unless a colour is shown. Estimate only &mdash; actual
     usage varies with surface, porosity and application method.
   </div>`;
   document.getElementById('report').innerHTML=h;
