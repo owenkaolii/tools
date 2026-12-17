@@ -429,7 +429,8 @@ function onColorInput(id, el) {
   const which = el.id.startsWith('cname') ? 'cname' : 'ccode';
   const q = el.value;
   // exact code typed -> select directly
-  const exact = which === 'ccode' && DB.names[q.trim()] ? q.trim() : null;
+  const qU = q.trim().toUpperCase();
+  const exact = which === 'ccode' && DB.names[qU] ? qU : null;
   if (exact) { chooseColour(id, exact); return; }
   if (STATE[id].code) setColour(id, null);   // typing away from a chosen colour clears it
   const list = matches(q);
